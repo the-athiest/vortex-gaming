@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VORTEX GAMING</title>
+  <!-- Fallback for older browsers: request root favicon.ico if present -->
+  <link rel="shortcut icon" href="./images/download.jpg" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap"
+    rel="stylesheet">
+    
+
+  <style>
+     :root {
+      --neon-cyan: #00f0ff;
+      --neon-purple: #8250df;
+      --neon-pink: #ff007f;
+      --neon-green: #39ff14;
+      --neon-gold: #ffd700;
+      --dark-bg: #07080d;
+      --card-bg: rgba(20, 22, 33, 0.6);
+      --border-color: rgba(130, 80, 223, 0.2);
+      --text-gray: #a0aec0;
+    }
+
+    body {
+      background-color: var(--dark-bg);
+      color: #e2e8f0;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 2px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    a,
+    button,
+    .card-glass {
+      transition: all 0.3s ease-in-out;
+    }
+
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--dark-bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--neon-purple);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--neon-cyan);
+    }
+
+
+
+    .navbar-glass {
+      background: rgba(7, 8, 13, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #fff !important;
+      text-shadow: 0 0 10px var(--neon-purple);
+    }
+
+    .navbar-brand img.navbar-logo {
+      max-height: 50px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-link {
+      color: #e2e8f0 !important;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 8px 12px !important;
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--neon-cyan) !important;
+      text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+    }
+
+
+    /* --- NEON BUTTONS --- */
+    .btn-neon-cyan {
+      background: transparent;
+      color: var(--neon-cyan);
+      border: 2px solid var(--neon-cyan);
+      text-shadow: 0 0 5px var(--neon-cyan);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+      font-weight: 700;
+      padding: 5px 24px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    .btn-neon-cyan:hover {
+      background: var(--neon-cyan);
+      color: #000;
+      box-shadow: 0 0 25px var(--neon-cyan);
+      text-shadow: none;
+    }
+
+    .btn-neon-purple {
+      background: transparent;
+      color: var(--neon-purple);
+      border: 2px solid var(--neon-purple);
+      text-shadow: 0 0 5px var(--neon-purple);
+      box-shadow: 0 0 10px rgba(130, 80, 223, 0.2);
+      font-weight: 700;
+      padding: 10px 24px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    .btn-neon-purple:hover {
+      background: var(--neon-purple);
+      color: #fff;
+      box-shadow: 0 0 25px var(--neon-purple);
+      text-shadow: none;
+    }
+
+
+
+ /* --- GLASSMORPHIC COMPONENTS --- */
+
+    .card-glass {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .card-glass:hover {
+      transform: translateY(-8px);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 10px 30px rgba(0, 240, 255, 0.2);
+    }
+
+    .card-img-container {
+      position: relative;
+      overflow: hidden;
+      height: 220px;
+    }
+
+    .card-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card-glass:hover .card-img-container img {
+      transform: scale(1.1);
+    }
+
+    .badge-cyan {
+      background: rgba(0, 240, 255, 0.15);
+      color: var(--neon-cyan);
+      border: 1px solid var(--neon-cyan);
+      text-shadow: 0 0 3px var(--neon-cyan);
+      padding: 5px 12px;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+
+
+  /* ====== INTERACTIVE GLOW EFFECTS ====== */
+    .card-glass:hover {
+      transform: translateY(-8px) rotateX(1deg) rotateY(1deg);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 15px 30px rgba(0, 240, 255, 0.25);
+    }
+
+    .nav-link.active {
+      border-bottom: 2px solid var(--neon-cyan);
+      box-shadow: 0 4px 10px rgba(0, 240, 255, 0.1);
+    }
+
+    .pulse-cyan {
+      animation: pulseCyan 2s infinite;
+    }
+
+    @keyframes pulseCyan {
+
+      0%,
+      100% {
+        box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+      }
+
+      50% {
+        box-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
+      }
+    }
+
+
+
+
+ /* --- FOOTER --- */
+    footer {
+      background: #040508;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-link {
+      color: var(--text-gray);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--neon-cyan);
+    }
+
+       .page-header {
+      background: linear-gradient(rgba(7, 8, 13, 0.8), rgba(7, 8, 13, 0.95)), url(./images/Y10S2-1.avif) no-repeat center center;
+      background-size: cover;
+      padding: 100px 0 50px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+
+    /* --- PREMIUM HOVER EFFECTS ON GLASS CARDS --- */
+    .card-glass {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      height: 100%;
+    }
+
+    /* Sliding laser shine effect */
+    .card-glass::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -150%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 240, 255, 0.15),
+        rgba(130, 80, 223, 0.3),
+        rgba(0, 240, 255, 0.15),
+        transparent
+      );
+      transform: skewX(-25deg);
+      transition: 0.75s;
+      z-index: 1;
+    }
+
+    .card-glass:hover::before {
+      left: 150%;
+    }
+
+      /* --- GLOWING BUTTONS --- */
+    .btn-neon-cyan {
+      background: transparent;
+      color: var(--neon-cyan);
+      border: 2px solid var(--neon-cyan);
+      text-shadow: 0 0 5px var(--neon-cyan);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .btn-neon-cyan:hover {
+      background: var(--neon-cyan);
+      color: #000;
+      box-shadow: 0 0 25px var(--neon-cyan);
+      text-shadow: none;
+    }
+
+    .btn-neon-pink {
+      background: transparent;
+      color: var(--neon-pink);
+      border: 2px solid var(--neon-pink);
+      text-shadow: 0 0 5px var(--neon-pink);
+      box-shadow: 0 0 10px rgba(255, 0, 127, 0.2);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .btn-neon-pink:hover {
+      background: var(--neon-pink);
+      color: #fff;
+      box-shadow: 0 0 25px var(--neon-pink);
+      text-shadow: none;
+    }
+
+
+
+
+    /* Transform and neon shadow shift on hover */
+    .card-glass:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 15px 35px rgba(0, 240, 255, 0.25), 
+                  inset 0 0 15px rgba(0, 240, 255, 0.1);
+    }
+
+    /* Highlight card specific effects */
+    .card-featured-hover:hover {
+      border-color: var(--neon-pink);
+      box-shadow: 0 15px 35px rgba(255, 0, 127, 0.25), 
+                  inset 0 0 15px rgba(255, 0, 127, 0.1);
+    }
+
+    .card-img-container {
+      position: relative;
+      overflow: hidden;
+      height: 200px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .card-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .card-glass:hover .card-img-container img {
+      transform: scale(1.1);
+    }
+
+    .badge-cyan {
+      background: rgba(0, 240, 255, 0.15);
+      color: var(--neon-cyan);
+      border: 1px solid var(--neon-cyan);
+      text-shadow: 0 0 3px var(--neon-cyan);
+      padding: 5px 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+    }
+
+    .badge-pink {
+      background: rgba(255, 0, 127, 0.15);
+      color: var(--neon-pink);
+      border: 1px solid var(--neon-pink);
+      text-shadow: 0 0 3px var(--neon-pink);
+      padding: 5px 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+    }
+
+    .glow-title {
+      font-family: 'Orbitron', sans-serif;
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    .card-glass:hover .glow-title {
+      color: #fff !important;
+      text-shadow: 0 0 8px var(--neon-cyan);
+    }
+
+    .card-featured-hover:hover .glow-title {
+      text-shadow: 0 0 8px var(--neon-pink);
+    }
+
+
+     /* Transform and neon shadow shift on hover */
+    .card-glass:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 15px 35px rgba(0, 240, 255, 0.25), 
+                  inset 0 0 15px rgba(0, 240, 255, 0.1);
+    }
+
+    /* Highlight card specific effects */
+    .card-featured-hover:hover {
+      border-color: var(--neon-pink);
+      box-shadow: 0 15px 35px rgba(255, 0, 127, 0.25), 
+                  inset 0 0 15px rgba(255, 0, 127, 0.1);
+    }
+
+    .card-img-container {
+      position: relative;
+      overflow: hidden;
+      height: 200px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .card-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .card-glass:hover .card-img-container img {
+      transform: scale(1.1);
+    }
+
+    .badge-cyan {
+      background: rgba(0, 240, 255, 0.15);
+      color: var(--neon-cyan);
+      border: 1px solid var(--neon-cyan);
+      text-shadow: 0 0 3px var(--neon-cyan);
+      padding: 5px 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+    }
+
+    .badge-pink {
+      background: rgba(255, 0, 127, 0.15);
+      color: var(--neon-pink);
+      border: 1px solid var(--neon-pink);
+      text-shadow: 0 0 3px var(--neon-pink);
+      padding: 5px 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+    }
+
+    .glow-title {
+      font-family: 'Orbitron', sans-serif;
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    .card-glass:hover .glow-title {
+      color: #fff !important;
+      text-shadow: 0 0 8px var(--neon-cyan);
+    }
+
+    .card-featured-hover:hover .glow-title {
+      text-shadow: 0 0 8px var(--neon-pink);
+    }
+
+    /* --- SEARCH & CATEGORY FILTERS --- */
+    .form-control-glass {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      border-radius: 8px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem;
+      transition: all 0.3s ease;
+    }
+    .form-control-glass:focus {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+      color: #fff;
+      outline: none;
+    }
+    .form-control-glass::placeholder {
+      color: var(--text-gray);
+      opacity: 0.6;
+    }
+
+    .category-pill {
+      background: rgba(130, 80, 223, 0.06);
+      border: 1px solid var(--border-color);
+      color: var(--text-gray);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.85rem;
+      padding: 8px 18px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .category-pill:hover, .category-pill.active {
+      background: rgba(0, 240, 255, 0.12);
+      color: var(--neon-cyan);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+      text-shadow: 0 0 5px var(--neon-cyan);
+    }
+
+
+    /* --- PERKS CARDS --- */
+    .perk-card {
+      background: rgba(20, 22, 33, 0.4);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 30px 24px;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .perk-card:hover {
+      background: rgba(130, 80, 223, 0.08);
+      border-color: var(--neon-purple);
+      transform: translateY(-8px);
+      box-shadow: 0 10px 30px rgba(130, 80, 223, 0.25);
+    }
+
+    .perk-icon {
+      font-size: 2.2rem;
+      color: var(--neon-cyan);
+      margin-bottom: 15px;
+      text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+    }
+
+    /* --- PREMIUM HOVER EFFECTS ON JOB CARDS --- */
+    .job-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--neon-purple) !important;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      height: 100%;
+    }
+
+    /* Sliding laser shine effect */
+    .job-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -150%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 240, 255, 0.1),
+        rgba(130, 80, 223, 0.2),
+        rgba(0, 240, 255, 0.1),
+        transparent
+      );
+      transform: skewX(-25deg);
+      transition: 0.75s;
+      z-index: 1;
+    }
+
+    .job-card:hover::before {
+      left: 150%;
+    }
+
+    /* Transform and neon shadow shift on hover */
+    .job-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: var(--neon-cyan);
+      border-left-color: var(--neon-cyan) !important;
+      box-shadow: 0 15px 35px rgba(0, 240, 255, 0.25), 
+                  inset 0 0 15px rgba(0, 240, 255, 0.1);
+    }
+
+    .job-badge {
+      background: rgba(0, 240, 255, 0.12);
+      color: var(--neon-cyan);
+      border: 1px solid var(--neon-cyan);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.75rem;
+      padding: 5px 12px;
+      text-shadow: 0 0 3px var(--neon-cyan);
+    }
+
+    .glow-title {
+      font-family: 'Orbitron', sans-serif;
+      transition: color 0.3s ease, text-shadow 0.3s ease;
+    }
+
+    .job-card:hover .glow-title {
+      color: #fff !important;
+      text-shadow: 0 0 8px var(--neon-cyan);
+    }
+
+
+</style>
+
+
+</head>
+
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-glass sticky-top py-2">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <img src="images/1.png" alt="Vortex Gaming logo" class="navbar-logo">
+      </a>
+
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="games.html">Games</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="tournaments.html">Tournaments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="store.html">Store</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="community.html">Community</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="blog.html">Blog &amp; career </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <a href="contact.html" class="nav-link px-2" title="Message Support"><i
+              class="fa-solid fa-envelope fs-5"></i></a>
+          <a href="store.html" class="nav-link px-2 position-relative" title="Store Cart"><i
+              class="fa-solid fa-cart-shopping fs-5"></i><span
+              class="position-absolute top-2 start-75 translate-middle badge rounded-circle bg-info text-black font-monospace"
+              id="cartNavCount" style="font-size:0.65rem;">0</span></a>
+          <button class="btn btn-outline-info btn-sm px-3" id="loginBtn">LOGIN</button>
+          <a href="community.html" class="btn btn-neon-cyan btn-sm px-3">JOIN HUB</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  
+
+  <!-- ==================== PAGE HEADER ==================== -->
+  <header class="page-header py-5 text-center">
+    <div class="container py-3">
+      <h1 class="display-4 text-white">VORTEX BLOG & CAREER OPPORTUNITIES</h1>
+      <p class="text-info mb-0" style="letter-spacing: 3px;text-transform:uppercase;">Become part of the Vortex universe – shape the future of cyber‑punk esports.</p>
+    </div>
+  </header>
+  
+
+
+<section class="py-5" style="background-color: rgba(10,11,17,0.3);">
+    <div class="container">
+
+ <!-- FEATURED POST (Horizontal Card) -->
+      <div class="row mb-5 blog-post-col" data-categories="devdiary updates" id="featuredPost">
+        <div class="col-12">
+          <div class="card-glass card-featured-hover p-0">
+            <div class="row g-0">
+              <div class="col-lg-6 position-relative overflow-hidden" style="min-height: 300px;">
+                <img src="./images/blog.jpg" class="w-100 h-100 position-absolute" style="object-fit: cover; transition: transform 0.6s ease;" id="featuredImg" alt="Vortex Network Engine">
+                <span class="badge badge-pink position-absolute top-3 start-3 m-3">FEATURED / DEV DIARY</span>
+              </div>
+              <div class="col-lg-6 p-4 p-md-5 d-flex flex-column justify-content-center">
+                <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-calendar me-2"></i>JUNE 14, 2026 &nbsp;&bull;&nbsp; <i class="fa-solid fa-clock mx-2"></i>8 MIN READ</div>
+                <h3 class="glow-title text-white mb-3 h2">Vortex Engine 2.0: Elevating Multiplayer Network Performance</h3>
+                <p class="text-white-50 card-desc mb-4">A deep dive into our proprietary matchmaking network code. Learn how we reduced packet loss, resolved global tick-rate scaling discrepancies, and implemented client-side lag prediction algorithms.</p>
+                <div>
+                  <a href="#" class="btn btn-neon-pink px-4 py-2" onclick="event.preventDefault(); alert('Accessing secure document logs... Dev Log decrypted successfully!');">Decrypt Article</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+ <!-- LATEST ARTICLES GRID -->
+      <div class="row g-4" id="blogGrid">
+        
+        <!-- Post 1 (Updates) -->
+        <div class="col-md-6 col-lg-4 blog-post-col" data-categories="updates">
+          <div class="card-glass h-100 d-flex flex-column">
+            <div class="card-img-container">
+              <img src="./images/cyber_racing.png" alt="Neon Drift 2099">
+              <span class="badge badge-cyan position-absolute top-3 start-3 m-3">GAME UPDATES</span>
+            </div>
+            <div class="card-body p-4 d-flex flex-column flex-grow-1">
+              <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-calendar me-2"></i>JUNE 12, 2026</div>
+              <h5 class="text-white mb-2 glow-title">Neon Drift 2099: Season 4 - 'Synthwave Renegades'</h5>
+              <p class="text-white-50 small card-desc flex-grow-1">Dive into the custom suspension override formulas, raw horsepower coefficients, and the 5 brand new neon city circuits dropping in Season 4.</p>
+              <div class="mt-3">
+                <a href="#" class="btn btn-neon-cyan btn-sm" onclick="event.preventDefault(); alert('Loading patch notes... Drift circuits fully rendered.');">Read More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post 2 (Dev Diary) -->
+        <div class="col-md-6 col-lg-4 blog-post-col" data-categories="devdiary">
+          <div class="card-glass h-100 d-flex flex-column">
+            <div class="card-img-container">
+              <img src="./images/p1.jpg" alt="Chronicles of Eldoria">
+              <span class="badge badge-cyan position-absolute top-3 start-3 m-3">DEV DIARY</span>
+            </div>
+            <div class="card-body p-4 d-flex flex-column flex-grow-1">
+              <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-calendar me-2"></i>JUNE 10, 2026</div>
+              <h5 class="text-white mb-2 glow-title">Runic Magic Systems in Chronicles of Eldoria</h5>
+              <p class="text-white-50 small card-desc flex-grow-1">Explore the development logs detailing element combos and spell scaling mechanics in Eldoria's upcoming dungeon expansion.</p>
+              <div class="mt-3">
+                <a href="#" class="btn btn-neon-cyan btn-sm" onclick="event.preventDefault(); alert('Loading grimoire database... Runes active.');">Read More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post 3 (Community) -->
+        <div class="col-md-6 col-lg-4 blog-post-col" data-categories="community">
+          <div class="card-glass h-100 d-flex flex-column">
+            <div class="card-img-container">
+              <img src="./images/p2.jpg" alt="Community Spotlight">
+              <span class="badge badge-cyan position-absolute top-3 start-3 m-3">COMMUNITY</span>
+            </div>
+            <div class="card-body p-4 d-flex flex-column flex-grow-1">
+              <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-calendar me-2"></i>JUNE 08, 2026</div>
+              <h5 class="text-white mb-2 glow-title">Community Spotlight: Top Vortex Creators of June</h5>
+              <p class="text-white-50 small card-desc flex-grow-1">Celebrating the content creators, spatial stream overlay designers, and modders building the future of the Vortex ecosystem.</p>
+              <div class="mt-3">
+                <a href="#" class="btn btn-neon-cyan btn-sm" onclick="event.preventDefault(); alert('Opening gallery database... Profiles loaded.');">Read More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post 4 (Esports) -->
+        <div class="col-md-6 col-lg-4 blog-post-col" data-categories="esports">
+          <div class="card-glass h-100 d-flex flex-column">
+            <div class="card-img-container">
+              <img src="./images/p3.jpg" alt="Esports Grand Championship">
+              <span class="badge badge-cyan position-absolute top-3 start-3 m-3">ESPORTS</span>
+            </div>
+            <div class="card-body p-4 d-flex flex-column flex-grow-1">
+              <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-calendar me-2"></i>JUNE 05, 2026</div>
+              <h5 class="text-white mb-2 glow-title">Vortex Grand Championship: $100K Pool Revealed</h5>
+              <p class="text-white-50 small card-desc flex-grow-1">Brackets, tournament qualifiers, guild registrations, and strict anticheat verification terms for the largest event of the summer.</p>
+              <div class="mt-3">
+                <a href="#" class="btn btn-neon-cyan btn-sm" onclick="event.preventDefault(); alert('Loading tournament portal... Qualifiers configured.');">Read More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post 5 (Updates) -->
+        <div class="col-md-6 col-lg-4 blog-post-col" data-categories="updates">
+          <div class="card-glass h-100 d-flex flex-column">
+            <div class="card-img-container">
+              <img src="/images/p4.jpg" style="filter: hue-rotate(270deg);" alt="Void Tactics Alpha">
+              <span class="badge badge-cyan position-absolute top-3 start-3 m-3">GAME UPDATES</span>
+            </div>
+            <div class="card-body p-4 d-flex flex-column flex-grow-1">
+              <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-calendar me-2"></i>JUNE 02, 2026</div>
+              <h5 class="text-white mb-2 glow-title">Void Tactics: Alpha Stage 1 Deployment Schedule</h5>
+              <p class="text-white-50 small card-desc flex-grow-1">Server uptime coordinates, client download credentials, and alpha testing cycles for our next-generation sci-fi strategy game.</p>
+              <div class="mt-3">
+                <a href="#" class="btn btn-neon-cyan btn-sm" onclick="event.preventDefault(); alert('Opening launch pad... System ready for orbit.');">Read More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post 6 (Dev Diary) -->
+        <div class="col-md-6 col-lg-4 blog-post-col" data-categories="devdiary">
+          <div class="card-glass h-100 d-flex flex-column">
+            <div class="card-img-container">
+              <img src="/images/p5.jpg" style="filter: grayscale(0.5) sepia(0.2) hue-rotate(180deg);" alt="Advanced Anticheat">
+              <span class="badge badge-cyan position-absolute top-3 start-3 m-3">DEV DIARY</span>
+            </div>
+            <div class="card-body p-4 d-flex flex-column flex-grow-1">
+              <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-calendar me-2"></i>MAY 28, 2026</div>
+              <h5 class="text-white mb-2 glow-title">Securing the Nexus: Advanced Anticheat Systems</h5>
+              <p class="text-white-50 small card-desc flex-grow-1">An engineering briefing on kernel-level security audits, behavioral aim-tracking models, and machine learning anti-macro patches.</p>
+              <div class="mt-3">
+                <a href="#" class="btn btn-neon-cyan btn-sm" onclick="event.preventDefault(); alert('Decrypting cyber security core... Protocol 12 active.');">Read More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post 7 (Esports) -->
+        <div class="col-md-6 col-lg-4 blog-post-col" data-categories="esports">
+          <div class="card-glass h-100 d-flex flex-column">
+            <div class="card-img-container">
+              <img src="/images/p6.jpg" style="filter: hue-rotate(200deg) saturate(1.3);" alt="Pro League Playoffs">
+              <span class="badge badge-cyan position-absolute top-3 start-3 m-3">ESPORTS</span>
+            </div>
+            <div class="card-body p-4 d-flex flex-column flex-grow-1">
+              <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-calendar me-2"></i>MAY 22, 2026</div>
+              <h5 class="text-white mb-2 glow-title">Pro League Playoffs: Match Recap &amp; MVP Breakdown</h5>
+              <p class="text-white-50 small card-desc flex-grow-1">Deep-stat analysis of the Vortex Pro League quarterfinals. We break down every clutch play, kill-death ratios, and the unexpected roster swaps that shook the bracket.</p>
+              <div class="mt-3">
+                <a href="#" class="btn btn-neon-cyan btn-sm" onclick="event.preventDefault(); alert('Loading match archives... Replay data rendered.');">Read More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post 8 (Community) -->
+        <div class="col-md-6 col-lg-4 blog-post-col" data-categories="community">
+          <div class="card-glass h-100 d-flex flex-column">
+            <div class="card-img-container">
+              <img src="/images/p7.jpg" style="filter: hue-rotate(130deg) brightness(0.85);" alt="Guild Building Guide">
+              <span class="badge badge-cyan position-absolute top-3 start-3 m-3">COMMUNITY</span>
+            </div>
+            <div class="card-body p-4 d-flex flex-column flex-grow-1">
+              <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-calendar me-2"></i>MAY 18, 2026</div>
+              <h5 class="text-white mb-2 glow-title">Guild Building 101: From Solo to Squad Leader</h5>
+              <p class="text-white-50 small card-desc flex-grow-1">Everything you need to form, grow, and rank your guild in the Vortex ecosystem — treasury management, member roles, event scheduling, and dispute resolution protocols.</p>
+              <div class="mt-3">
+                <a href="#" class="btn btn-neon-cyan btn-sm" onclick="event.preventDefault(); alert('Loading guild codex... Strategy node online.');">Read More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post 9 (Updates) -->
+        <div class="col-md-6 col-lg-4 blog-post-col" data-categories="updates">
+          <div class="card-glass h-100 d-flex flex-column">
+            <div class="card-img-container">
+              <img src="/images/p8.jpg" style="filter: contrast(1.2) hue-rotate(50deg);" alt="Gear &amp; Peripherals">
+              <span class="badge badge-cyan position-absolute top-3 start-3 m-3">GAME UPDATES</span>
+            </div>
+            <div class="card-body p-4 d-flex flex-column flex-grow-1">
+              <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-calendar me-2"></i>MAY 10, 2026</div>
+              <h5 class="text-white mb-2 glow-title">Starfall Vanguard 3.2 Patch: Weapon Rebalance &amp; New Maps</h5>
+              <p class="text-white-50 small card-desc flex-grow-1">Full breakdown of the 3.2 weapon tier changes, two new orbital station maps, revised rank decay rules, and the new team-based Siege Mode now live in ranked queues.</p>
+              <div class="mt-3">
+                <a href="#" class="btn btn-neon-cyan btn-sm" >Read More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+ </div>
+ </section>     
+
+
+ <!-- TRENDING TAGS & INTEL NEWSLETTER -->
+  <section class="py-5" style="background:rgba(10,11,17,0.5);">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+
+        <!-- Trending Tags Cloud -->
+        <div class="col-lg-6">
+          <h3 class="text-white mb-2" style="font-family:'Orbitron',sans-serif; letter-spacing:2px;">TRENDING TAGS</h3>
+          <div style="width:50px; height:3px; background:var(--neon-pink); margin-bottom:24px; box-shadow:0 0 6px var(--neon-pink);"></div>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge category-pill" style="cursor:pointer; font-size:1rem; padding:10px 18px;">#NeonDrift2099</span>
+            <span class="badge category-pill" style="cursor:pointer; font-size:0.9rem; padding:8px 14px;">#StarfallVanguard</span>
+            <span class="badge category-pill" style="cursor:pointer; font-size:1.1rem; padding:11px 20px;">#VortexEngine</span>
+            <span class="badge category-pill" style="cursor:pointer; font-size:0.85rem; padding:8px 12px;">#Anticheat</span>
+            <span class="badge category-pill" style="cursor:pointer; font-size:0.95rem; padding:9px 16px;">#ProLeague</span>
+            <span class="badge category-pill" style="cursor:pointer; font-size:1rem; padding:10px 18px;">#DevDiary</span>
+            <span class="badge category-pill" style="cursor:pointer; font-size:0.8rem; padding:7px 12px;">#GuildLife</span>
+            <span class="badge category-pill" style="cursor:pointer; font-size:0.9rem; padding:8px 14px;">#Eldoria</span>
+            <span class="badge category-pill" style="cursor:pointer; font-size:1.05rem; padding:10px 17px;">#CyberArena</span>
+            <span class="badge category-pill" style="cursor:pointer; font-size:0.85rem; padding:8px 13px;">#ShadowProtocol</span>
+            <span class="badge category-pill" style="cursor:pointer; font-size:0.9rem; padding:9px 15px;">#PatchNotes</span>
+            <span class="badge category-pill" style="cursor:pointer; font-size:0.8rem; padding:7px 11px;">#VoidTactics</span>
+          </div>
+        </div>
+
+        <!-- Newsletter Widget -->
+        <div class="col-lg-6">
+          <div class="card-glass p-4 p-md-5" style="border-color:var(--neon-cyan);">
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <i class="fa-solid fa-satellite-dish text-info fs-2" style="text-shadow:0 0 10px var(--neon-cyan);"></i>
+              <div>
+                <h3 class="text-white mb-0" style="font-family:'Orbitron',sans-serif; letter-spacing:2px; font-size:1.2rem;">SUBSCRIBE TO INTEL FEED</h3>
+                <p class="text-white-50 small mb-0">Get real-time Vortex news delivered directly to your inbox.</p>
+              </div>
+            </div>
+            <ul class="list-unstyled text-white-50 small mb-4">
+              <li class="mb-2"><i class="fa-solid fa-check text-info me-2"></i>Weekly Developer Diaries</li>
+              <li class="mb-2"><i class="fa-solid fa-check text-info me-2"></i>Exclusive Patch Note Early Access</li>
+              <li class="mb-2"><i class="fa-solid fa-check text-info me-2"></i>Tournament Bracket Alerts</li>
+              <li class="mb-2"><i class="fa-solid fa-check text-info me-2"></i>Exclusive Discount Promo Codes</li>
+            </ul>
+            <form >
+              <div class="input-group">
+                <input type="email" class="form-control form-control-glass py-3" placeholder="Enter your email coordinates..." required>
+                <button class="btn btn-neon-cyan px-4" type="submit"><i class="fa-solid fa-paper-plane me-2"></i>CONNECT</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- BLOG STATS BAR -->
+  <section class="py-4" style="background: linear-gradient(90deg, rgba(130,80,223,0.1), rgba(0,240,255,0.05), rgba(130,80,223,0.1)); border-top:1px solid var(--border-color); border-bottom:1px solid var(--border-color);">
+    <div class="container">
+      <div class="row g-3 text-center">
+        <div class="col-6 col-md-3">
+          <div class="py-2">
+            <div class="fs-3 fw-bold text-info" style="font-family:'Orbitron',sans-serif; text-shadow:0 0 10px var(--neon-cyan);">240+</div>
+            <div class="text-white-50 small text-uppercase" style="letter-spacing:1px;">Articles Published</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="py-2">
+            <div class="fs-3 fw-bold" style="font-family:'Orbitron',sans-serif; color:var(--neon-purple); text-shadow:0 0 10px var(--neon-purple);">1.2M</div>
+            <div class="text-white-50 small text-uppercase" style="letter-spacing:1px;">Monthly Readers</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="py-2">
+            <div class="fs-3 fw-bold" style="font-family:'Orbitron',sans-serif; color:var(--neon-pink); text-shadow:0 0 10px var(--neon-pink);">48K</div>
+            <div class="text-white-50 small text-uppercase" style="letter-spacing:1px;">Newsletter Subscribers</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="py-2">
+            <div class="fs-3 fw-bold text-info" style="font-family:'Orbitron',sans-serif; text-shadow:0 0 10px var(--neon-cyan);">Weekly</div>
+            <div class="text-white-50 small text-uppercase" style="letter-spacing:1px;">New Dev Diaries</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- WHY WORK AT VORTEX? (BENEFITS & PERKS) -->
+  <section class="py-5" style="border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="row mb-5 text-center">
+        <div class="col-12">
+          <h2 class="display-6 text-white mb-2">WHY JOIN THE NEXUS?</h2>
+          <div style="width: 80px; height: 4px; background: var(--neon-purple); margin: 0 auto; box-shadow: 0 0 8px var(--neon-purple);"></div>
+          <p class="text-secondary mt-3">We forge high-end ecosystems. Meet the protocols designed to support our elite development squads.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <!-- Benefit 1 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="perk-card text-center">
+            <i class="fa-solid fa-heart-pulse perk-icon"></i>
+            <h4 class="h6 text-white mb-2">Biotech Health Coverage</h4>
+            <p class="text-white-50 small mb-0">Full coverage for medical, dental, vision, and advanced neurological / cognitive health support.</p>
+          </div>
+        </div>
+        <!-- Benefit 2 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="perk-card text-center">
+            <i class="fa-solid fa-network-wired perk-icon"></i>
+            <h4 class="h6 text-white mb-2">Remote Matrix Work</h4>
+            <p class="text-white-50 small mb-0">Total flexibility to choose where you link up. 100% remote positions with zero geographic restriction locks.</p>
+          </div>
+        </div>
+        <!-- Benefit 3 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="perk-card text-center">
+            <i class="fa-solid fa-microchip perk-icon"></i>
+            <h4 class="h6 text-white mb-2">Gear Upgrade Stipend</h4>
+            <p class="text-white-50 small mb-0">Annual equipment funds to upgrade custom development rigs, VR headsets, and testing consoles.</p>
+          </div>
+        </div>
+        <!-- Benefit 4 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="perk-card text-center">
+            <i class="fa-solid fa-mug-hot perk-icon"></i>
+            <h4 class="h6 text-white mb-2">Synth-Fuel Supplies</h4>
+            <p class="text-white-50 small mb-0">Pantry allocations loaded with advanced nutritional matrices, infinite gaming energy fuels, and custom snacks.</p>
+          </div>
+        </div>
+        <!-- Benefit 5 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="perk-card text-center">
+            <i class="fa-solid fa-graduation-cap perk-icon"></i>
+            <h4 class="h6 text-white mb-2">Learning Protocols</h4>
+            <p class="text-white-50 small mb-0">Full sponsorship of advanced design courses, cybersecurity credentials, and industry event passes.</p>
+          </div>
+        </div>
+        <!-- Benefit 6 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="perk-card text-center">
+            <i class="fa-solid fa-ticket perk-icon"></i>
+            <h4 class="h6 text-white mb-2">Championship Access</h4>
+            <p class="text-white-50 small mb-0">Free VIP invitations to global tournaments, game catalogs expansions, and exclusive digital store tokens.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+ <!-- OPEN POSITIONS -->
+  <section class="py-5" style="background:rgba(10,11,17,0.3);">
+    <div class="container">
+      
+      <div class="row mb-5 text-center">
+        <div class="col-12">
+          <h2 class="h2 text-white">CURRENT OPENINGS</h2>
+          <div style="width:60px;height:3px;background:var(--neon-cyan);margin:10px auto;"></div>
+        </div>
+      </div>
+
+     
+      <!-- GRID LISTING -->
+      <div class="row g-4" id="jobsGrid">
+        
+        <!-- Job 1 (Design) -->
+        <div class="col-md-6 col-lg-4 job-col" data-dept="design">
+          <div class="job-card p-4 d-flex flex-column h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h5 class="text-white glow-title mb-0">Lead Game Designer</h5>
+              <span class="badge job-badge">FULL-TIME</span>
+            </div>
+            <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-location-dot me-1"></i> NEO-TOKYO / HYBRID</div>
+            <p class="text-white-50 small flex-grow-1">Direct vehicle handling physics, design hyper-speed tracks, and balance in-game reward economies for our flagship cyber racer <em>Neon Drift 2099</em>.</p>
+            <div class="mt-3">
+              <button class="btn btn-neon-cyan btn-sm w-100 py-2" onclick="openApplyModal('Lead Game Designer', 'design')">Apply Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 2 (Engineering) -->
+        <div class="col-md-6 col-lg-4 job-col" data-dept="engineering">
+          <div class="job-card p-4 d-flex flex-column h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h5 class="text-white glow-title mb-0">Matchmaking Engineer</h5>
+              <span class="badge job-badge">FULL-TIME</span>
+            </div>
+            <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-location-dot me-1"></i> GLOBAL REMOTE</div>
+            <p class="text-white-50 small flex-grow-1">Optimize global matchmaking latency under 15ms. Scale Redis database instances, resolve packet loss, and write secure matchmaking APIs.</p>
+            <div class="mt-3">
+              <button class="btn btn-neon-cyan btn-sm w-100 py-2" >Apply Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 3 (Operations) -->
+        <div class="col-md-6 col-lg-4 job-col" data-dept="operations">
+          <div class="job-card p-4 d-flex flex-column h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h5 class="text-white glow-title mb-0">Global Community Manager</h5>
+              <span class="badge job-badge">PART-TIME</span>
+            </div>
+            <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-location-dot me-1"></i> GLOBAL REMOTE</div>
+            <p class="text-white-50 small flex-grow-1">Manage the official Discord and Reddit spaces. Coordinate gaming creator partnerships, write community updates, and moderate forums.</p>
+            <div class="mt-3">
+              <button class="btn btn-neon-cyan btn-sm w-100 py-2" >Apply Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 4 (Engineering) -->
+        <div class="col-md-6 col-lg-4 job-col" data-dept="engineering">
+          <div class="job-card p-4 d-flex flex-column h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h5 class="text-white glow-title mb-0">Graphics Programmer</h5>
+              <span class="badge job-badge">FULL-TIME</span>
+            </div>
+            <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-location-dot me-1"></i> AUSTIN / HYBRID</div>
+            <p class="text-white-50 small flex-grow-1">Develop custom shader nodes in Unreal Engine 5. Optimize nanite streaming processes and implement ray-traced ambient lighting modules.</p>
+            <div class="mt-3">
+              <button class="btn btn-neon-cyan btn-sm w-100 py-2" >Apply Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 5 (Engineering) -->
+        <div class="col-md-6 col-lg-4 job-col" data-dept="engineering">
+          <div class="job-card p-4 d-flex flex-column h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h5 class="text-white glow-title mb-0">Anticheat Specialist</h5>
+              <span class="badge job-badge">FULL-TIME</span>
+            </div>
+            <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-location-dot me-1"></i> GLOBAL REMOTE</div>
+            <p class="text-white-50 small flex-grow-1">Build server-side verification systems and client integrity filters. Track cheating exploits and configure anti-macro models.</p>
+            <div class="mt-3">
+              <button class="btn btn-neon-cyan btn-sm w-100 py-2" >Apply Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 6 (Design) -->
+        <div class="col-md-6 col-lg-4 job-col" data-dept="design">
+          <div class="job-card p-4 d-flex flex-column h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h5 class="text-white glow-title mb-0">Narrative Quest Writer</h5>
+              <span class="badge job-badge">CONTRACT</span>
+            </div>
+            <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-location-dot me-1"></i> GLOBAL REMOTE</div>
+            <p class="text-white-50 small flex-grow-1">Draft immersive dialogue trees and write quest logs for <em>Chronicles of Eldoria</em>. Structure branches and coordinate lore updates.</p>
+            <div class="mt-3">
+              <button class="btn btn-neon-cyan btn-sm w-100 py-2" >Apply Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 7 (Art) -->
+        <div class="col-md-6 col-lg-4 job-col" data-dept="art">
+          <div class="job-card p-4 d-flex flex-column h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h5 class="text-white glow-title mb-0">3D Mech Concept Artist</h5>
+              <span class="badge job-badge">FULL-TIME</span>
+            </div>
+            <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-location-dot me-1"></i> GLOBAL REMOTE</div>
+            <p class="text-white-50 small flex-grow-1">Design mechanical rigs, weapon frames, robotic appendages, cybernetic interfaces, and tactical sci-fi drones for upcoming titles.</p>
+            <div class="mt-3">
+              <button class="btn btn-neon-cyan btn-sm w-100 py-2" >Apply Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 8 (Art) -->
+        <div class="col-md-6 col-lg-4 job-col" data-dept="art">
+          <div class="job-card p-4 d-flex flex-column h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h5 class="text-white glow-title mb-0">Sound Designer</h5>
+              <span class="badge job-badge">CONTRACT</span>
+            </div>
+            <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-location-dot me-1"></i> BERLIN / HYBRID</div>
+            <p class="text-white-50 small flex-grow-1">Produce synthwave tracks and retro-industrial soundscapes. Design weapon projectile sounds, vehicle engines, and spatial effects.</p>
+            <div class="mt-3">
+              <button class="btn btn-neon-cyan btn-sm w-100 py-2" >Apply Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 9 (Operations) -->
+        <div class="col-md-6 col-lg-4 job-col" data-dept="operations">
+          <div class="job-card p-4 d-flex flex-column h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h5 class="text-white glow-title mb-0">Esports Coordinator</h5>
+              <span class="badge job-badge">FULL-TIME</span>
+            </div>
+            <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-location-dot me-1"></i> NEO-TOKYO / HYBRID</div>
+            <p class="text-white-50 small flex-grow-1">Set up competitive tournament structures. Formulate bracket rules, oversee team registries, and organize live broadcast caster feeds.</p>
+            <div class="mt-3">
+              <button class="btn btn-neon-cyan btn-sm w-100 py-2" >Apply Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 10 (Engineering) -->
+        <div class="col-md-6 col-lg-4 job-col" data-dept="engineering">
+          <div class="job-card p-4 d-flex flex-column h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h5 class="text-white glow-title mb-0">UI/UX Engineer</h5>
+              <span class="badge job-badge">FULL-TIME</span>
+            </div>
+            <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-location-dot me-1"></i> SINGAPORE / HYBRID</div>
+            <p class="text-white-50 small flex-grow-1">Design and implement in-game HUD systems, menus, and scoreboard overlays. Collaborate with artists to build responsive, controller-friendly cyberpunk interfaces.</p>
+            <div class="mt-3">
+              <button class="btn btn-neon-cyan btn-sm w-100 py-2" >Apply Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 11 (Operations) -->
+        <div class="col-md-6 col-lg-4 job-col" data-dept="operations">
+          <div class="job-card p-4 d-flex flex-column h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h5 class="text-white glow-title mb-0">Brand &amp; Marketing Strategist</h5>
+              <span class="badge job-badge">FULL-TIME</span>
+            </div>
+            <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-location-dot me-1"></i> GLOBAL REMOTE</div>
+            <p class="text-white-50 small flex-grow-1">Drive global brand campaigns, oversee social media channels, coordinate streamer sponsorships, and develop launch strategies for new game titles.</p>
+            <div class="mt-3">
+              <button class="btn btn-neon-cyan btn-sm w-100 py-2" >Apply Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job 12 (Engineering) -->
+        <div class="col-md-6 col-lg-4 job-col" data-dept="engineering">
+          <div class="job-card p-4 d-flex flex-column h-100">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <h5 class="text-white glow-title mb-0">QA &amp; Playtesting Lead</h5>
+              <span class="badge job-badge">FULL-TIME</span>
+            </div>
+            <div class="text-info font-monospace small mb-2"><i class="fa-solid fa-location-dot me-1"></i> LONDON / HYBRID</div>
+            <p class="text-white-50 small flex-grow-1">Lead cross-platform test cycles, triage bugs, write regression test suites, and coordinate beta testing programs. Ensure zero critical bugs on release day.</p>
+            <div class="mt-3">
+              <button class="btn btn-neon-cyan btn-sm w-100 py-2">Apply Now</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+   
+
+    </div>
+  </section>
+
+
+  <!-- HIRING PROCESS TIMELINE -->
+  <section class="py-5" style="border-top:1px solid var(--border-color);">
+    <div class="container">
+      <div class="row mb-5 text-center">
+        <div class="col-12">
+          <h2 class="display-6 text-white mb-2">HOW WE HIRE</h2>
+          <div style="width:80px; height:4px; background:var(--neon-cyan); margin:0 auto; box-shadow:0 0 8px var(--neon-cyan);"></div>
+          <p class="text-secondary mt-3">Our recruitment process is transparent, fair, and fast — typically completed within 14 days.</p>
+        </div>
+      </div>
+      <div class="row g-4 justify-content-center">
+
+        <!-- Step 1 -->
+        <div class="col-sm-6 col-lg-3">
+          <div class="perk-card text-center h-100 position-relative">
+            <div class="d-flex align-items-center justify-content-center mx-auto mb-4" style="width:60px;height:60px;border-radius:50%;background:rgba(0,240,255,0.1);border:2px solid var(--neon-cyan);">
+              <span style="font-family:'Orbitron',sans-serif;font-size:1.4rem;font-weight:900;color:var(--neon-cyan);">01</span>
+            </div>
+            <h4 class="h6 text-white mb-2">APPLY ONLINE</h4>
+            <p class="text-white-50 small mb-0">Submit your application, resume, and portfolio through our secure transmission portal. Our AI-assisted parser flags your top skills instantly.</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="col-sm-6 col-lg-3">
+          <div class="perk-card text-center h-100 position-relative">
+            <div class="d-flex align-items-center justify-content-center mx-auto mb-4" style="width:60px;height:60px;border-radius:50%;background:rgba(130,80,223,0.1);border:2px solid var(--neon-purple);">
+              <span style="font-family:'Orbitron',sans-serif;font-size:1.4rem;font-weight:900;color:var(--neon-purple);">02</span>
+            </div>
+            <h4 class="h6 text-white mb-2">RECON SCREEN</h4>
+            <p class="text-white-50 small mb-0">A 30-minute virtual recon call with our talent ops team. We verify cultural alignment, discuss the role, and answer your most critical questions.</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="col-sm-6 col-lg-3">
+          <div class="perk-card text-center h-100 position-relative">
+            <div class="d-flex align-items-center justify-content-center mx-auto mb-4" style="width:60px;height:60px;border-radius:50%;background:rgba(255,0,127,0.1);border:2px solid var(--neon-pink);">
+              <span style="font-family:'Orbitron',sans-serif;font-size:1.4rem;font-weight:900;color:var(--neon-pink);">03</span>
+            </div>
+            <h4 class="h6 text-white mb-2">SKILLS MISSION</h4>
+            <p class="text-white-50 small mb-0">Complete a role-specific skills mission — a mini project reflecting real on-the-job challenges. Paid fairly and designed to take no more than 3 hours.</p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="col-sm-6 col-lg-3">
+          <div class="perk-card text-center h-100 position-relative">
+            <div class="d-flex align-items-center justify-content-center mx-auto mb-4" style="width:60px;height:60px;border-radius:50%;background:rgba(0,240,255,0.1);border:2px solid var(--neon-cyan);">
+              <span style="font-family:'Orbitron',sans-serif;font-size:1.4rem;font-weight:900;color:var(--neon-cyan);">04</span>
+            </div>
+            <h4 class="h6 text-white mb-2">OFFER &amp; ONBOARD</h4>
+            <p class="text-white-50 small mb-0">Receive your encrypted offer package within 48 hours. Onboarding kits ship to your location with all the gear and system credentials to start strong.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- EMPLOYEE TESTIMONIALS -->
+  <section class="py-5" style="background:rgba(10,11,17,0.4); border-top:1px solid var(--border-color);">
+    <div class="container">
+      <div class="row mb-5 text-center">
+        <div class="col-12">
+          <h2 class="display-6 text-white mb-2">VOICES FROM THE NEXUS</h2>
+          <div style="width:80px; height:4px; background:var(--neon-purple); margin:0 auto; box-shadow:0 0 8px var(--neon-purple);"></div>
+          <p class="text-secondary mt-3">Hear from the operatives who build the Vortex ecosystem every day.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+
+        <!-- Testimonial 1 -->
+        <div class="col-md-4">
+          <div class="job-card p-4 h-100 d-flex flex-column">
+            <i class="fa-solid fa-quote-left text-info fs-3 mb-3" style="text-shadow:0 0 8px var(--neon-cyan);"></i>
+            <p class="text-white-50 flex-grow-1">"I've shipped code at three studios before Vortex. Nothing compares to the engineering culture here — zero bureaucracy, pure ownership. My matchmaking work reached 800K players in month one."</p>
+            <div class="d-flex align-items-center gap-3 mt-4">
+              <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));display:flex;align-items:center;justify-content:center;">
+                <i class="fa-solid fa-user text-white"></i>
+              </div>
+              <div>
+                <div class="text-white fw-bold small" style="font-family:'Orbitron',sans-serif;">KIRA_ZHONG</div>
+                <div class="text-info small">Senior Backend Engineer &bull; 2 Years</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="col-md-4">
+          <div class="job-card p-4 h-100 d-flex flex-column" style="border-left-color:var(--neon-pink) !important;">
+            <i class="fa-solid fa-quote-left fs-3 mb-3" style="color:var(--neon-pink); text-shadow:0 0 8px var(--neon-pink);"></i>
+            <p class="text-white-50 flex-grow-1">"I joined as a contract sound designer and got converted to full-time in 3 months. The creative freedom here is insane — I've built entire alien biome soundscapes from scratch. My work actually matters."</p>
+            <div class="d-flex align-items-center gap-3 mt-4">
+              <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--neon-pink),var(--neon-purple));display:flex;align-items:center;justify-content:center;">
+                <i class="fa-solid fa-user text-white"></i>
+              </div>
+              <div>
+                <div class="text-white fw-bold small" style="font-family:'Orbitron',sans-serif;">MARCO_BEATS</div>
+                <div class="text-info small">Lead Sound Designer &bull; 1.5 Years</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="col-md-4">
+          <div class="job-card p-4 h-100 d-flex flex-column">
+            <i class="fa-solid fa-quote-left text-info fs-3 mb-3" style="text-shadow:0 0 8px var(--neon-cyan);"></i>
+            <p class="text-white-50 flex-grow-1">"The Esports team runs like a championship squad. Every event I coordinate gets better tools, bigger budgets, and a crew that genuinely loves what we're building. The $100K Grand Prix was a career highlight."</p>
+            <div class="d-flex align-items-center gap-3 mt-4">
+              <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--neon-purple),var(--neon-cyan));display:flex;align-items:center;justify-content:center;">
+                <i class="fa-solid fa-user text-white"></i>
+              </div>
+              <div>
+                <div class="text-white fw-bold small" style="font-family:'Orbitron',sans-serif;">PRIYA_KOVACS</div>
+                <div class="text-info small">Esports Coordinator &bull; 3 Years</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-5 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Logo Column -->
+        <div class="col-lg-4">
+          <a class="navbar-brand d-flex align-items-center mb-3" href="index.html" style="font-size: 1.8rem;">
+            <i class="fa-solid fa-crosshairs me-2 text-info"></i>VORTEX
+          </a>
+          <p class="text-white-50 mb-4">The ultimate nexus for high-end gaming projects, tournaments, and a massive
+            community hub.</p>
+          <div class="d-flex gap-3">
+            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"
+              style="width: 40px; height: 40px; line-height: 28px;"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"
+              style="width: 40px; height: 40px; line-height: 28px;"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"
+              style="width: 40px; height: 40px; line-height: 28px;"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"
+              style="width: 40px; height: 40px; line-height: 28px;"><i class="fa-brands fa-twitch"></i></a>
+          </div>
+        </div>
+
+        <!-- Sitemap -->
+        <div class="col-md-4 col-lg-2 offset-lg-1">
+          <h4 class="h5 text-white mb-3">SITEMAP</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="games.html" class="footer-link">Games Catalog</a></li>
+            <li><a href="tournaments.html" class="footer-link">Tournaments</a></li>
+            <li><a href="store.html" class="footer-link">Digital Store</a></li>
+            <li><a href="community.html" class="footer-link">Community Hub</a></li>
+            <li><a href="about.html" class="footer-link">About Us</a></li>
+
+          </ul>
+        </div>
+
+        <!-- Games -->
+        <div class="col-md-4 col-lg-2">
+          <h4 class="h5 text-white mb-3">OUR GAMES</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="games.html" class="footer-link">Starfall Vanguard</a></li>
+            <li><a href="games.html" class="footer-link">Neon Drift 2099</a></li>
+            <li><a href="games.html" class="footer-link">Chronicles of Eldoria</a></li>
+            <li><a href="games.html" class="footer-link">Cyber Arena</a></li>
+            <li><a href="games.html" class="footer-link">Void Tactics</a></li>
+            <li><a href="games.html" class="footer-link">Shadow Protocol</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="col-md-4 col-lg-3">
+          <h4 class="h5 text-white mb-3">CONTACT</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2 text-white-50">
+            <li><i class="fa-solid fa-location-dot text-info me-2"></i> 742 Cyber Plaza, Neon City</li>
+            <li><i class="fa-solid fa-phone text-info me-2"></i> +1 (555) 234-5678</li>
+            <li><i class="fa-solid fa-envelope text-info me-2"></i> support@vortexgaming.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="my-4" style="border-color: rgb(85, 136, 255)">
+
+      <div class="row">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="text-white-50 mb-0">&copy; 2026 Vortex Gaming Hub. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
+          <a href="#" class="footer-link me-3 small">Terms of Service</a>
+          <a href="#" class="footer-link small">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-g6Q2xJWx4JTf6Gp2XnR5pklXNFS7B3ox3okRrJzKInuW5pVxHOg4kAKJCVsFz7wP" crossorigin="anonymous">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

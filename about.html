@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VORTEX GAMING</title>
+  <!-- Fallback for older browsers: request root favicon.ico if present -->
+  <link rel="shortcut icon" href="./images/download.jpg" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap"
+    rel="stylesheet">
+    
+
+  <style>
+     :root {
+      --neon-cyan: #00f0ff;
+      --neon-purple: #8250df;
+      --neon-pink: #ff007f;
+      --neon-green: #39ff14;
+      --neon-gold: #ffd700;
+      --dark-bg: #07080d;
+      --card-bg: rgba(20, 22, 33, 0.6);
+      --border-color: rgba(130, 80, 223, 0.2);
+      --text-gray: #a0aec0;
+    }
+
+    body {
+      background-color: var(--dark-bg);
+      color: #e2e8f0;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 2px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    a,
+    button,
+    .card-glass {
+      transition: all 0.3s ease-in-out;
+    }
+
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--dark-bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--neon-purple);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--neon-cyan);
+    }
+
+
+
+    .navbar-glass {
+      background: rgba(7, 8, 13, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #fff !important;
+      text-shadow: 0 0 10px var(--neon-purple);
+    }
+
+    .navbar-brand img.navbar-logo {
+      max-height: 50px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-link {
+      color: #e2e8f0 !important;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 8px 12px !important;
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--neon-cyan) !important;
+      text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+    }
+
+
+    /* --- NEON BUTTONS --- */
+    .btn-neon-cyan {
+      background: transparent;
+      color: var(--neon-cyan);
+      border: 2px solid var(--neon-cyan);
+      text-shadow: 0 0 5px var(--neon-cyan);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+      font-weight: 700;
+      padding: 5px 24px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    .btn-neon-cyan:hover {
+      background: var(--neon-cyan);
+      color: #000;
+      box-shadow: 0 0 25px var(--neon-cyan);
+      text-shadow: none;
+    }
+
+    .btn-neon-purple {
+      background: transparent;
+      color: var(--neon-purple);
+      border: 2px solid var(--neon-purple);
+      text-shadow: 0 0 5px var(--neon-purple);
+      box-shadow: 0 0 10px rgba(130, 80, 223, 0.2);
+      font-weight: 700;
+      padding: 10px 24px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    .btn-neon-purple:hover {
+      background: var(--neon-purple);
+      color: #fff;
+      box-shadow: 0 0 25px var(--neon-purple);
+      text-shadow: none;
+    }
+
+
+
+ /* --- GLASSMORPHIC COMPONENTS --- */
+
+    .card-glass {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .card-glass:hover {
+      transform: translateY(-8px);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 10px 30px rgba(0, 240, 255, 0.2);
+    }
+
+    .card-img-container {
+      position: relative;
+      overflow: hidden;
+      height: 220px;
+    }
+
+    .card-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card-glass:hover .card-img-container img {
+      transform: scale(1.1);
+    }
+
+    .overlay-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .overlay-box:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0, 240, 255, 0.4);
+    }
+
+    .overlay-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .overlay-box:hover img {
+      transform: scale(1.08);
+    }
+
+    .overlay-layer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0.55) 100%);
+      transition: background 0.35s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+
+    .overlay-box:hover .overlay-layer {
+      background: linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.75) 100%);
+    }
+
+    .overlay-content {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .overlay-box:hover .overlay-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .badge-cyan {
+      background: rgba(0, 240, 255, 0.15);
+      color: var(--neon-cyan);
+      border: 1px solid var(--neon-cyan);
+      text-shadow: 0 0 3px var(--neon-cyan);
+      padding: 5px 12px;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+
+
+  /* ====== INTERACTIVE GLOW EFFECTS ====== */
+    .card-glass:hover {
+      transform: translateY(-8px) rotateX(1deg) rotateY(1deg);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 15px 30px rgba(0, 240, 255, 0.25);
+    }
+
+    .nav-link.active {
+      border-bottom: 2px solid var(--neon-cyan);
+      box-shadow: 0 4px 10px rgba(0, 240, 255, 0.1);
+    }
+
+    .pulse-cyan {
+      animation: pulseCyan 2s infinite;
+    }
+
+    @keyframes pulseCyan {
+
+      0%,
+      100% {
+        box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+      }
+
+      50% {
+        box-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
+      }
+    }
+
+
+
+
+ /* --- FOOTER --- */
+    footer {
+      background: #040508;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-link {
+      color: var(--text-gray);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--neon-cyan);
+    }
+
+
+
+    /* ====== PAGE HEADER WITH ANIMATED GRADIENT ====== */
+    .page-header {
+      background: linear-gradient(rgba(7, 8, 13, 0.75), rgba(7, 8, 13, 0.95)), url(./images/003.jpg) no-repeat center center;
+      background-size: cover;
+      padding: 110px 0 60px 0;
+      border-bottom: 1px solid var(--border-color);
+      position: relative;
+      overflow: hidden;
+    }
+    /* Animated gradient border at the bottom of header */
+    .page-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink), var(--neon-cyan));
+      animation: gradientSlide 4s linear infinite;
+    }
+    @keyframes gradientSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+
+     /* ====== TEAM CARD WITH FLIP HOVER EFFECT ====== */
+    .team-card-wrapper {
+      perspective: 1000px;
+      height: 420px;
+    }
+    .team-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s ease;
+      transform-style: preserve-3d;
+    }
+    .team-card-wrapper:hover .team-card-inner {
+      transform: rotateY(180deg);
+    }
+    .team-card-front, .team-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .team-card-front {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+    }
+    .team-card-back {
+      background: linear-gradient(135deg, rgba(130, 80, 223, 0.2), rgba(0, 240, 255, 0.1));
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--neon-cyan);
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .team-icon {
+      font-size: 4.5rem;
+      color: rgba(255, 255, 255, 0.15);
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.08);
+      margin-bottom: 20px;
+      transition: all 0.4s ease;
+    }
+    .team-card-front:hover .team-icon {
+      color: var(--neon-cyan);
+      text-shadow: 0 0 20px var(--neon-cyan);
+    }
+
+     /* ====== PARTNER BADGE WITH SHINE SWEEP ====== */
+    .partner-badge {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      padding: 25px;
+      border-radius: 8px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .partner-badge::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      transform: rotate(25deg);
+      transition: left 0.5s ease;
+    }
+    .partner-badge:hover::before {
+      left: 125%;
+    }
+    .partner-badge:hover {
+      background: rgba(0, 240, 255, 0.05);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+      transform: translateY(-5px);
+    }
+
+</style>
+
+
+</head>
+
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-glass sticky-top py-2">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <img src="images/1.png" alt="Vortex Gaming logo" class="navbar-logo">
+      </a>
+
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="games.html">Games</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="tournaments.html">Tournaments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="store.html">Store</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="community.html">Community</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="blog.html">Blog &amp; career </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <a href="contact.html" class="nav-link px-2" title="Message Support"><i
+              class="fa-solid fa-envelope fs-5"></i></a>
+          <a href="store.html" class="nav-link px-2 position-relative" title="Store Cart"><i
+              class="fa-solid fa-cart-shopping fs-5"></i><span
+              class="position-absolute top-2 start-75 translate-middle badge rounded-circle bg-info text-black font-monospace"
+              id="cartNavCount" style="font-size:0.65rem;">0</span></a>
+          <button class="btn btn-outline-info btn-sm px-3" id="loginBtn">LOGIN</button>
+          <a href="community.html" class="btn btn-neon-cyan btn-sm px-3">JOIN HUB</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ==================== PAGE HEADER ==================== -->
+  <header class="page-header py-5 text-center">
+    <div class="container py-3 position-relative" style="z-index: 2;">
+      <h1 class="display-4 text-white">ABOUT VORTEX</h1>
+      <p class="text-info mb-0" style="letter-spacing: 3px;">THE STORY BEHIND THE DIGITAL REALM</p>
+    </div>
+  </header>
+  
+
+ <!-- ==================== OUR MISSION & CORE VALUES ==================== -->
+  <main class="py-5">
+    <div class="container">
+      <div class="row align-items-center g-5 reveal">
+        <div class="col-lg-7">
+          <h2 class="h1 text-white mb-4">OUR MISSION</h2>
+          <p class="text-white-50">Founded in 2022, Vortex Gaming Hub was built on a singular, unyielding vision: to construct high-octane gaming ecosystems that prioritize absolute player experience, competitive fairness, and visual immersion at scale. We combine cutting-edge web technologies, community-driven event management systems, and developer support tools to create premium digital entertainment products.</p>
+          <p class="text-white-50 mt-3">Our ecosystem functions as a bridge connecting dedicated independent game studios with professional esports competitors and passionate hobbyist communities. Whether you are launching your competitive career, participating in weekend community cups, organizing a guild recruitment drive, or just looking for a space to enjoy the latest game drops, Vortex supplies standard-setting infrastructure and a welcoming community.</p>
+          <p class="text-white-50 mt-3">We believe that the future of gaming is interconnected. Our proprietary Vortex Engine powers cross-platform play, ensuring that players on PC, PlayStation 5, Xbox Series X, and mobile devices can compete on a level playing field. Our anti-cheat systems process over 2 million behavioral checks per hour, maintaining competitive integrity across all ranked modes.</p>
+
+          <!-- Core Values Grid -->
+          <div class="row g-4 mt-4">
+            <div class="col-md-6">
+              <div class="d-flex align-items-start gap-3">
+                <i class="fa-solid fa-gamepad text-info fs-3 mt-1" style="filter: drop-shadow(0 0 5px var(--neon-cyan));"></i>
+                <div>
+                  <h3 class="h5 text-white mb-1">Gameplay First</h3>
+                  <p class="text-secondary small">We prioritize responsive, engaging gameplay loops and lag-free dedicated server infrastructure above all else. Every frame matters.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="d-flex align-items-start gap-3">
+                <i class="fa-solid fa-users text-info fs-3 mt-1" style="filter: drop-shadow(0 0 5px var(--neon-cyan));"></i>
+                <div>
+                  <h3 class="h5 text-white mb-1">Community Owned</h3>
+                  <p class="text-secondary small">Vortex is shaped by the players. Community feedback drives patch cycles, feature requests, and event scheduling. Your voice matters.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="d-flex align-items-start gap-3">
+                <i class="fa-solid fa-shield-halved text-info fs-3 mt-1" style="filter: drop-shadow(0 0 5px var(--neon-cyan));"></i>
+                <div>
+                  <h3 class="h5 text-white mb-1">Fair Play</h3>
+                  <p class="text-secondary small">Our proprietary anti-cheat engine processes 2M+ checks per hour to ensure competitive integrity across all ranked and tournament modes.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="d-flex align-items-start gap-3">
+                <i class="fa-solid fa-globe text-info fs-3 mt-1" style="filter: drop-shadow(0 0 5px var(--neon-cyan));"></i>
+                <div>
+                  <h3 class="h5 text-white mb-1">Global Reach</h3>
+                  <p class="text-secondary small">14 data centers across 5 continents ensure sub-30ms latency for 95% of our player base, no matter where they connect from.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vision Quote Card -->
+        <div class="col-lg-5">
+          <div class="card card-glass p-5 border-2 text-center" style="border-color: var(--neon-cyan); background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, rgba(7, 8, 13, 0.85) 100%);">
+            <i class="fa-solid fa-quote-left text-info fs-1 m-auto pb-4" style="text-shadow: 0 0 10px var(--neon-cyan);"></i>
+            <h3 class="h4 text-white mb-3">"We don't just build games; we build arenas where legends forge their history."</h3>
+            <p class="text-info font-monospace mb-0" style="letter-spacing: 1px;">— Marcus Steele, CEO & Founder</p>
+          </div>
+
+          <!-- Key Numbers Card -->
+          <div class="card card-glass p-4 mt-4" style="border-color: var(--neon-purple);">
+            <h3 class="h5 text-white mb-3"><i class="fa-solid fa-chart-line text-info me-2"></i>BY THE NUMBERS</h3>
+            <div class="d-flex justify-content-between border-bottom py-2" style="border-color: rgba(255,255,255,0.05) !important;">
+              <span class="text-white-50">Employees Worldwide</span>
+              <span class="text-info font-monospace">480+</span>
+            </div>
+            <div class="d-flex justify-content-between border-bottom py-2" style="border-color: rgba(255,255,255,0.05) !important;">
+              <span class="text-white-50">Active Game Titles</span>
+              <span class="text-info font-monospace">6</span>
+            </div>
+            <div class="d-flex justify-content-between border-bottom py-2" style="border-color: rgba(255,255,255,0.05) !important;">
+              <span class="text-white-50">Data Centers</span>
+              <span class="text-info font-monospace">14</span>
+            </div>
+            <div class="d-flex justify-content-between border-bottom py-2" style="border-color: rgba(255,255,255,0.05) !important;">
+              <span class="text-white-50">Countries Served</span>
+              <span class="text-info font-monospace">120+</span>
+            </div>
+            <div class="d-flex justify-content-between py-2">
+              <span class="text-white-50">Total Prize Money Awarded</span>
+              <span class="text-info font-monospace">$1.2M</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== IMAGE GALLERY: INSIDE VORTEX ==================== -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row mb-5 text-center">
+        <div class="col-12">
+          <h2 class="display-5 text-white mb-2">INSIDE VORTEX</h2>
+          <div style="width: 80px; height: 4px; background: var(--neon-cyan); margin: 0 auto; box-shadow: 0 0 8px var(--neon-cyan);"></div>
+          <p class="text-secondary mt-3">A visual tour of our worlds, events, and creative community.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card bg-black border border-white rounded-4 overflow-hidden h-100">
+            <div class="ratio ratio-16x9">
+              <img src="images/18.avif" class="card-img-top w-100 h-100" style="object-fit: cover;" alt="Vortex world discovery" >
+            </div>
+            <div class="card-body">
+              <h5 class="card-title text-white">World Discovery</h5>
+              <p class="card-text text-secondary small">Step into the neon battle arenas and legendary realms that define every Vortex title.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card bg-black border border-white rounded-4 overflow-hidden h-100">
+            <div class="ratio ratio-16x9">
+              <img src="images/download (1).jpg" class="card-img-top w-100 h-100" style="object-fit: cover;" alt="Live tournament action">
+            </div>
+            <div class="card-body">
+              <h5 class="card-title text-white">Live Event Action</h5>
+              <p class="card-text text-secondary small">Experience the intensity of global tournaments, live streams, and festival battles.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card bg-black border border-white rounded-4 overflow-hidden h-100">
+            <div class="ratio ratio-16x9">
+              <img src="images/shooter.avif" class="card-img-top" alt="Art and design showcase">
+            </div>
+            <div class="card-body">
+              <h5 class="card-title text-white">Art & Design</h5>
+              <p class="card-text text-secondary small">Our creative team crafts every environment, character, and cinematic moment with precision.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card bg-black border border-white rounded-4 overflow-hidden h-100">
+            <div class="ratio ratio-16x9">
+              <img src="images/download (2).jpg" class="card-img-top" alt="Tournament highlights gallery">
+            </div>
+            <div class="card-body">
+              <h5 class="card-title text-white">Tournament Highlights</h5>
+              <p class="card-text text-secondary small">From clutch plays to crowd-favorite finales, this is where competition becomes spectacle.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card bg-black border border-white rounded-4 overflow-hidden h-100">
+            <div class="ratio ratio-16x9">
+              <img src="images/download (3).jpg" class="card-img-top" alt="Player spotlight image">
+            </div>
+            <div class="card-body">
+              <h5 class="card-title text-white">Player Spotlights</h5>
+              <p class="card-text text-secondary small">Meet the players and creators shaping the Vortex community on and off the battlefield.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card bg-black border border-white rounded-4 overflow-hidden h-100">
+            <div class="ratio ratio-16x9">
+              <img src="images/a6.avif" class="card-img-top" alt="Community creations showcase">
+            </div>
+            <div class="card-body">
+              <h5 class="card-title text-white">Community Creativity</h5>
+              <p class="card-text text-secondary small">Builds, fan art, and community content that push the Vortex universe beyond the screen.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VORTEX INNOVATIONS ==================== -->
+  <section class="py-5" style="background: rgba(7, 8, 13, 0.95); border-top: 1px solid rgba(130, 80, 223, 0.2);">
+    <div class="container">
+      <div class="row mb-5 text-center">
+        <div class="col-12">
+          <h2 class="display-5 text-white mb-2">VORTEX INNOVATIONS</h2>
+          <div style="width: 80px; height: 4px; background: var(--neon-green); margin: 0 auto; box-shadow: 0 0 8px var(--neon-green);"></div>
+          <p class="text-secondary mt-3">Next-level systems, events, and experiences designed for serious players.</p>
+        </div>
+      </div>
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col">
+          <div class="card h-100 border-0 shadow-lg bg-black text-white overflow-hidden transition-hover">
+            <div class="ratio ratio-16x9">
+              <img src="images/120.avif" class="card-img-top" alt="Dynamic live festival experience">
+            </div>
+            <div class="card-body">
+              <span class="badge bg-success text-dark mb-3">EVENTS</span>
+              <h5 class="card-title">Neon Festival Arena</h5>
+              <p class="card-text text-secondary small">A rotating live event space where seasonal challenges, concerts, and community battles collide.</p>
+              <a href="#" class="btn btn-outline-success btn-sm mt-3">Explore the stage</a>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 border-0 shadow-lg bg-black text-white overflow-hidden transition-hover">
+            <div class="ratio ratio-16x9">
+              <img src="images/121.avif" class="card-img-top" alt="Player-driven design spotlight">
+            </div>
+            <div class="card-body">
+              <span class="badge bg-success text-dark mb-3">COMMUNITY</span>
+              <h5 class="card-title">Creator-Driven Drops</h5>
+              <p class="card-text text-secondary small">Our community votes on content themes, exclusive skins, and gameplay events every season.</p>
+              <a href="#" class="btn btn-outline-success btn-sm mt-3">Vote now</a>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 border-0 shadow-lg bg-black text-white overflow-hidden transition-hover">
+            <div class="ratio ratio-16x9">
+              <img src="images/119.avif" class="card-img-top" alt="Adaptive matchmaking experience">
+            </div>
+            <div class="card-body">
+              <span class="badge bg-success text-dark mb-3">TECH</span>
+              <h5 class="card-title">Adaptive Matchmaking</h5>
+              <p class="card-text text-secondary small">Smart opponent selection that balances skill, style, and engagement for every session.</p>
+              <a href="#" class="btn btn-outline-success btn-sm mt-3">Learn more</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VORTEX HIGHLIGHTS ==================== -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row mb-5 text-center reveal">
+        <div class="col-12">
+          <h2 class="display-5 text-white mb-2">VORTEX HIGHLIGHTS</h2>
+          <div style="width: 80px; height: 4px; background: var(--neon-cyan); margin: 0 auto; box-shadow: 0 0 8px var(--neon-cyan);"></div>
+          <p class="text-secondary mt-3">Fresh visual features, event previews, and bold gameplay moments with subtle hover motion.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card card-glass h-100">
+            <div class="card-img-container">
+              <img src="images/124.avif" alt="Hyperdrive Networking" />
+            </div>
+            <div class="card-body">
+              <h5 class="card-title text-white">Hyperdrive Networking</h5>
+              <p class="card-text text-secondary small">Ultra-fast player connections and match syncing keep every fight smooth and immersive.</p>
+              <span class="badge badge-cyan">Real-time</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-glass h-100">
+            <div class="card-img-container">
+              <img src="images/rabbids.avif" alt="Visual Fidelity Showcase" />
+            </div>
+            <div class="card-body">
+              <h5 class="card-title text-white">Visual Fidelity</h5>
+              <p class="card-text text-secondary small">From sculpted arenas to crisp HUD effects, every scene is designed for cinematic polish.</p>
+              <span class="badge badge-cyan">Immersive</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card card-glass h-100">
+            <div class="card-img-container">
+              <img src="images/bundle.avif" alt="Creator Lounge Preview" />
+            </div>
+            <div class="card-body">
+              <h5 class="card-title text-white">Creator Lounge</h5>
+              <p class="card-text text-secondary small">A dedicated space for creators, texture artists, and streamers to share highlights and behind-the-scenes content.</p>
+              <span class="badge badge-cyan">Exclusive</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HOVER BOXES & OVERLAYS ==================== -->
+  <section class="py-5" style="background: rgba(12, 14, 21, 0.95); border-top: 1px solid rgba(130, 80, 223, 0.2);">
+    <div class="container">
+      <div class="row mb-5 text-center">
+        <div class="col-12">
+          <h2 class="display-5 text-white mb-2">OVERLAY BOX EXPERIENCE</h2>
+          <div style="width: 80px; height: 4px; background: var(--neon-cyan); margin: 0 auto; box-shadow: 0 0 8px var(--neon-cyan);"></div>
+          <p class="text-secondary mt-3">Hover over these cards to reveal dynamic overlays, glow motion, and layered detail.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="overlay-box h-100">
+            <img src="images/116.avif" alt="Tactical live ops" />
+            <div class="overlay-layer">
+              <div class="overlay-content text-white">
+                <span class="badge bg-info text-dark mb-2">TACTICS</span>
+                <h5 class="mb-2">Live Ops Command</h5>
+                <p class="small text-white-50 mb-0">Command rooms, live analytics, and proactive squad coordination for every mission.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="overlay-box h-100">
+            <img src="images/117.avif" alt="Event inspiration" />
+            <div class="overlay-layer">
+              <div class="overlay-content text-white">
+                <span class="badge bg-info text-dark mb-2">EVENTS</span>
+                <h5 class="mb-2">Spark Sessions</h5>
+                <p class="small text-white-50 mb-0">A premium preview of our next in-game launches, voice Q&amp;As, and creator journeys.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="overlay-box h-100">
+            <img src="images/118.avif" alt="Advanced gameplay experience" />
+            <div class="overlay-layer">
+              <div class="overlay-content text-white">
+                <span class="badge bg-info text-dark mb-2">DESIGN</span>
+                <h5 class="mb-2">Evolution Lab</h5>
+                <p class="small text-white-50 mb-0">Interactive systems and visual tools used to shape the next generation of Vortex gameplay.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- ==================== TEAM MEMBERS (6 CARDS WITH FLIP EFFECT) ==================== -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row mb-5 text-center reveal">
+        <div class="col-12">
+          <h2 class="display-5 text-white mb-2">MEET THE LEADERSHIP</h2>
+          <div style="width: 80px; height: 4px; background: var(--neon-purple); margin: 0 auto; box-shadow: 0 0 8px var(--neon-purple);"></div>
+          <p class="text-secondary mt-3">Hover over cards to learn more about the people behind the pixels.</p>
+        </div>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <!-- Team 1: CEO -->
+        <div class="col-lg-4 col-md-6 reveal">
+          <div class="team-card-wrapper">
+            <div class="team-card-inner">
+              <div class="team-card-front">
+                <i class="fa-solid fa-user-ninja team-icon"></i>
+                <h3 class="h4 text-white mb-1">Marcus Steele</h3>
+                <p class="text-info font-monospace small" style="letter-spacing: 2px;">CEO & Founder</p>
+                <p class="text-white-50 small mt-2">Former Esports champion with 10+ years of competitive FPS experience.</p>
+              </div>
+              <div class="team-card-back">
+                <h3 class="h5 text-white mb-3">Marcus Steele</h3>
+                <p class="text-white-50 small mb-3">Marcus competed professionally in tactical shooters from 2012–2019, winning 3 international championships. After retiring from competition, he channeled his deep understanding of competitive game design into founding Vortex Labs. He oversees product vision, studio culture, and investor relations.</p>
+                <p class="text-info small mb-3"><strong>Gaming Setup:</strong> Custom watercooled PC, RTX 4090, 4K 240Hz OLED, Cherry MX keyboard</p>
+                <div class="d-flex gap-3">
+                  <a href="#" class="btn btn-outline-info btn-sm rounded-circle" style="width:36px;height:36px;line-height:24px;"><i class="fa-brands fa-twitter"></i></a>
+                  <a href="#" class="btn btn-outline-info btn-sm rounded-circle" style="width:36px;height:36px;line-height:24px;"><i class="fa-brands fa-linkedin"></i></a>
+                  <a href="#" class="btn btn-outline-info btn-sm rounded-circle" style="width:36px;height:36px;line-height:24px;"><i class="fa-brands fa-discord"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team 2: Lead Architect -->
+        <div class="col-lg-4 col-md-6 reveal">
+          <div class="team-card-wrapper">
+            <div class="team-card-inner">
+              <div class="team-card-front">
+                <i class="fa-solid fa-user-astronaut team-icon"></i>
+                <h3 class="h4 text-white mb-1">Elena Rostova</h3>
+                <p class="text-info font-monospace small" style="letter-spacing: 2px;">Lead Game Architect</p>
+                <p class="text-white-50 small mt-2">Engine architect who built the Vortex rendering pipeline from scratch.</p>
+              </div>
+              <div class="team-card-back">
+                <h3 class="h5 text-white mb-3">Elena Rostova</h3>
+                <p class="text-white-50 small mb-3">Elena holds a PhD in Computer Graphics from MIT and previously worked at a major AAA studio on real-time ray tracing systems. She designed the Vortex Engine's proprietary particle system that handles 10M+ simultaneous particles at 60fps, powering the visual effects across all Vortex titles.</p>
+                <p class="text-info small mb-3"><strong>Gaming Setup:</strong> Dual RTX 4090, 64GB DDR5, triple 4K monitor array</p>
+                <div class="d-flex gap-3">
+                  <a href="#" class="btn btn-outline-info btn-sm rounded-circle" style="width:36px;height:36px;line-height:24px;"><i class="fa-brands fa-github"></i></a>
+                  <a href="#" class="btn btn-outline-info btn-sm rounded-circle" style="width:36px;height:36px;line-height:24px;"><i class="fa-brands fa-linkedin"></i></a>
+                  <a href="#" class="btn btn-outline-info btn-sm rounded-circle" style="width:36px;height:36px;line-height:24px;"><i class="fa-brands fa-discord"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team 3: Community Director -->
+        <div class="col-lg-4 col-md-6 reveal">
+          <div class="team-card-wrapper">
+            <div class="team-card-inner">
+              <div class="team-card-front">
+                <i class="fa-solid fa-headset team-icon"></i>
+                <h3 class="h4 text-white mb-1">Siddharth Mehta</h3>
+                <p class="text-info font-monospace small" style="letter-spacing: 2px;">Community Director</p>
+                <p class="text-white-50 small mt-2">Manages 1.8M-player community and all competitive tournament operations.</p>
+              </div>
+              <div class="team-card-back">
+                <h3 class="h5 text-white mb-3">Siddharth Mehta</h3>
+                <p class="text-white-50 small mb-3">Siddharth previously managed community operations for a top-5 mobile gaming studio, scaling from 100K to 15M users. At Vortex, he oversees guild moderation policies, tournament regulations, content creator partnerships, and the community feedback pipeline that directly influences game development priorities.</p>
+                <p class="text-info small mb-3"><strong>Gaming Setup:</strong> RTX 3080, 1440p 165Hz, StreamDeck XL, Shure SM7B</p>
+                <div class="d-flex gap-3">
+                  <a href="#" class="btn btn-outline-info btn-sm rounded-circle" style="width:36px;height:36px;line-height:24px;"><i class="fa-brands fa-twitter"></i></a>
+                  <a href="#" class="btn btn-outline-info btn-sm rounded-circle" style="width:36px;height:36px;line-height:24px;"><i class="fa-brands fa-discord"></i></a>
+                  <a href="#" class="btn btn-outline-info btn-sm rounded-circle" style="width:36px;height:36px;line-height:24px;"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team 4: CTO -->
+        <div class="col-lg-4 col-md-6 reveal">
+          <div class="team-card-wrapper">
+            <div class="team-card-inner">
+              <div class="team-card-front">
+                <i class="fa-solid fa-microchip team-icon"></i>
+                <h3 class="h4 text-white mb-1">James Okoro</h3>
+                <p class="text-info font-monospace small" style="letter-spacing: 2px;">Chief Technology Officer</p>
+                <p class="text-white-50 small mt-2">Leads server infrastructure, anti-cheat systems, and DevOps pipelines.</p>
+              </div>
+              <div class="team-card-back">
+                <h3 class="h5 text-white mb-3">James Okoro</h3>
+                <p class="text-white-50 small mb-3">James spent 8 years at a major cloud provider building distributed systems before joining Vortex. He architected the 14-datacenter global infrastructure that delivers sub-30ms latency to 95% of users. His anti-cheat system processes 2M+ behavioral checks per hour using machine learning anomaly detection.</p>
+                <p class="text-info small mb-3"><strong>Gaming Setup:</strong> RTX 4080 Super, mechanical keyboard enthusiast, 3 custom builds</p>
+                <div class="d-flex gap-3">
+                  <a href="#" class="btn btn-outline-info btn-sm rounded-circle" style="width:36px;height:36px;line-height:24px;"><i class="fa-brands fa-github"></i></a>
+                  <a href="#" class="btn btn-outline-info btn-sm rounded-circle" style="width:36px;height:36px;line-height:24px;"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team 5: Creative Director -->
+        <div class="col-lg-4 col-md-6 reveal">
+          <div class="team-card-wrapper">
+            <div class="team-card-inner">
+              <div class="team-card-front">
+                <i class="fa-solid fa-palette team-icon"></i>
+                <h3 class="h4 text-white mb-1">Yuki Tanaka</h3>
+                <p class="text-info font-monospace small" style="letter-spacing: 2px;">Creative Director</p>
+                <p class="text-white-50 small mt-2">Designs the visual identity, UI systems, and narrative worlds for all titles.</p>
+              </div>
+              <div class="team-card-back">
+                <h3 class="h5 text-white mb-3">Yuki Tanaka</h3>
+                <p class="text-white-50 small mb-3">Yuki has 15 years of experience in game art direction, having led visual design for multiple award-winning titles at major Japanese studios. She created the distinctive neon-cyberpunk aesthetic that defines the Vortex brand, and personally directed the concept art for all 6 game titles in the portfolio.</p>
+                <p class="text-info small mb-3"><strong>Gaming Setup:</strong> Mac Studio Ultra for design, RTX 4090 PC for gaming, Wacom Cintiq Pro 27</p>
+                <div class="d-flex gap-3">
+                  <a href="#" class="btn btn-outline-info btn-sm rounded-circle" style="width:36px;height:36px;line-height:24px;"><i class="fa-brands fa-instagram"></i></a>
+                  <a href="#" class="btn btn-outline-info btn-sm rounded-circle" style="width:36px;height:36px;line-height:24px;"><i class="fa-brands fa-artstation"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Team 6: Esports Director -->
+        <div class="col-lg-4 col-md-6 reveal">
+          <div class="team-card-wrapper">
+            <div class="team-card-inner">
+              <div class="team-card-front">
+                <i class="fa-solid fa-trophy team-icon"></i>
+                <h3 class="h4 text-white mb-1">Carlos Rivera</h3>
+                <p class="text-info font-monospace small" style="letter-spacing: 2px;">Esports Director</p>
+                <p class="text-white-50 small mt-2">Runs the Vortex Pro League and all major tournament operations worldwide.</p>
+              </div>
+              <div class="team-card-back">
+                <h3 class="h5 text-white mb-3">Carlos Rivera</h3>
+                <p class="text-white-50 small mb-3">Carlos organized his first LAN tournament at age 16 and went on to manage esports operations for a major tournament organizer. At Vortex, he built the VPL from scratch — a league system with 64 professional teams, $1.2M in annual prize money, and broadcast partnerships reaching 50M+ viewers per season.</p>
+                <p class="text-info small mb-3"><strong>Gaming Setup:</strong> RTX 4070 Ti Super, 1440p 240Hz, racing sim rig, fight stick collection</p>
+                <div class="d-flex gap-3">
+                  <a href="#" class="btn btn-outline-info btn-sm rounded-circle" style="width:36px;height:36px;line-height:24px;"><i class="fa-brands fa-twitter"></i></a>
+                  <a href="#" class="btn btn-outline-info btn-sm rounded-circle" style="width:36px;height:36px;line-height:24px;"><i class="fa-brands fa-twitch"></i></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+ <!-- ==================== PARTNERS & SPONSORS (EXPANDED) ==================== -->
+  <section class="py-5 reveal" style="background: rgba(10, 11, 17, 0.4); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="row mb-5 text-center">
+        <div class="col-12">
+          <h2 class="h2 text-white">OUR TECHNOLOGY PARTNERS</h2>
+          <div style="width: 60px; height: 3px; background: var(--neon-cyan); margin: 10px auto;"></div>
+          <p class="text-secondary mt-2">Industry leaders powering the Vortex gaming experience.</p>
+        </div>
+      </div>
+
+      <div class="row g-4 justify-content-center text-center mb-5">
+        <div class="col-6 col-md-3">
+          <div class="partner-badge">
+            <h4 class="h5 mb-2 text-white" style="letter-spacing: 3px;"><i class="fa-solid fa-microchip text-info me-2"></i>NVIDIA</h4>
+            <p class="text-white-50 small mb-0">RTX-powered ray tracing and DLSS 3 integration across all Vortex titles for cinematic visual quality.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="partner-badge">
+            <h4 class="h5 mb-2 text-white" style="letter-spacing: 3px;"><i class="fa-solid fa-laptop text-info me-2"></i>RAZER</h4>
+            <p class="text-white-50 small mb-0">Official peripheral sponsor providing Chroma RGB ecosystem integration and pro-grade tournament hardware.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="partner-badge">
+            <h4 class="h5 mb-2 text-white" style="letter-spacing: 3px;"><i class="fa-solid fa-server text-info me-2"></i>INTEL</h4>
+            <p class="text-white-50 small mb-0">13th Gen Intel Core processors power our dedicated game servers, ensuring consistent frame delivery.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="partner-badge">
+            <h4 class="h5 mb-2 text-white" style="letter-spacing: 3px;"><i class="fa-solid fa-gamepad text-info me-2"></i>AMD</h4>
+            <p class="text-white-50 small mb-0">FSR 3.0 and Ryzen optimization ensuring peak performance for AMD-based gaming systems worldwide.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 justify-content-center text-center">
+        <div class="col-6 col-md-3">
+          <div class="partner-badge">
+            <h4 class="h5 mb-2 text-white" style="letter-spacing: 3px;"><i class="fa-solid fa-cloud text-info me-2"></i>AWS</h4>
+            <p class="text-white-50 small mb-0">Cloud infrastructure partner providing elastic server scaling for global matchmaking and data services.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="partner-badge">
+            <h4 class="h5 mb-2 text-white" style="letter-spacing: 3px;"><i class="fa-solid fa-headphones text-info me-2"></i>STEELSERIES</h4>
+            <p class="text-white-50 small mb-0">Audio partner supplying spatial surround sound technology for immersive in-game directional audio.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="partner-badge">
+            <h4 class="h5 mb-2 text-white" style="letter-spacing: 3px;"><i class="fa-solid fa-display text-info me-2"></i>ASUS ROG</h4>
+            <p class="text-white-50 small mb-0">Display technology partner for official tournament monitors — 360Hz IPS with HDR1000 certification.</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="partner-badge">
+            <h4 class="h5 mb-2 text-white" style="letter-spacing: 3px;"><i class="fa-solid fa-bolt text-info me-2"></i>CORSAIR</h4>
+            <p class="text-white-50 small mb-0">Memory and cooling partner providing DDR5 kits and AIO coolers for Vortex competitive PC builds.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-5 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Logo Column -->
+        <div class="col-lg-4">
+          <a class="navbar-brand d-flex align-items-center mb-3" href="index.html" style="font-size: 1.8rem;">
+            <i class="fa-solid fa-crosshairs me-2 text-info"></i>VORTEX
+          </a>
+          <p class="text-white-50 mb-4">The ultimate nexus for high-end gaming projects, tournaments, and a massive
+            community hub.</p>
+          <div class="d-flex gap-3">
+            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"
+              style="width: 40px; height: 40px; line-height: 28px;"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"
+              style="width: 40px; height: 40px; line-height: 28px;"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"
+              style="width: 40px; height: 40px; line-height: 28px;"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"
+              style="width: 40px; height: 40px; line-height: 28px;"><i class="fa-brands fa-twitch"></i></a>
+          </div>
+        </div>
+
+        <!-- Sitemap -->
+        <div class="col-md-4 col-lg-2 offset-lg-1">
+          <h4 class="h5 text-white mb-3">SITEMAP</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="games.html" class="footer-link">Games Catalog</a></li>
+            <li><a href="tournaments.html" class="footer-link">Tournaments</a></li>
+            <li><a href="store.html" class="footer-link">Digital Store</a></li>
+            <li><a href="community.html" class="footer-link">Community Hub</a></li>
+            <li><a href="about.html" class="footer-link">About Us</a></li>
+
+          </ul>
+        </div>
+
+        <!-- Games -->
+        <div class="col-md-4 col-lg-2">
+          <h4 class="h5 text-white mb-3">OUR GAMES</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="games.html" class="footer-link">Starfall Vanguard</a></li>
+            <li><a href="games.html" class="footer-link">Neon Drift 2099</a></li>
+            <li><a href="games.html" class="footer-link">Chronicles of Eldoria</a></li>
+            <li><a href="games.html" class="footer-link">Cyber Arena</a></li>
+            <li><a href="games.html" class="footer-link">Void Tactics</a></li>
+            <li><a href="games.html" class="footer-link">Shadow Protocol</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="col-md-4 col-lg-3">
+          <h4 class="h5 text-white mb-3">CONTACT</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2 text-white-50">
+            <li><i class="fa-solid fa-location-dot text-info me-2"></i> 742 Cyber Plaza, Neon City</li>
+            <li><i class="fa-solid fa-phone text-info me-2"></i> +1 (555) 234-5678</li>
+            <li><i class="fa-solid fa-envelope text-info me-2"></i> support@vortexgaming.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="my-4" style="border-color: rgb(85, 136, 255)">
+
+      <div class="row">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="text-white-50 mb-0">&copy; 2026 Vortex Gaming Hub. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
+          <a href="#" class="footer-link me-3 small">Terms of Service</a>
+          <a href="#" class="footer-link small">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-g6Q2xJWx4JTf6Gp2XnR5pklXNFS7B3ox3okRrJzKInuW5pVxHOg4kAKJCVsFz7wP" crossorigin="anonymous">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

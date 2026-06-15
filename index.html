@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VORTEX GAMING</title>
+  <!-- Fallback for older browsers: request root favicon.ico if present -->
+  <link rel="shortcut icon" href="./images/download.jpg" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap"
+    rel="stylesheet">
+    
+
+  <style>
+     :root {
+      --neon-cyan: #00f0ff;
+      --neon-purple: #8250df;
+      --neon-pink: #ff007f;
+      --neon-green: #39ff14;
+      --neon-gold: #ffd700;
+      --dark-bg: #07080d;
+      --card-bg: rgba(20, 22, 33, 0.6);
+      --border-color: rgba(130, 80, 223, 0.2);
+      --text-gray: #a0aec0;
+    }
+
+    body {
+      background-color: var(--dark-bg);
+      color: #e2e8f0;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 2px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    a,
+    button,
+    .card-glass {
+      transition: all 0.3s ease-in-out;
+    }
+
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--dark-bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--neon-purple);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--neon-cyan);
+    }
+
+
+
+    .navbar-glass {
+      background: rgba(7, 8, 13, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #fff !important;
+      text-shadow: 0 0 10px var(--neon-purple);
+    }
+
+    .navbar-brand img.navbar-logo {
+      max-height: 50px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-link {
+      color: #e2e8f0 !important;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 8px 12px !important;
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--neon-cyan) !important;
+      text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+    }
+
+
+    /* --- NEON BUTTONS --- */
+    .btn-neon-cyan {
+      background: transparent;
+      color: var(--neon-cyan);
+      border: 2px solid var(--neon-cyan);
+      text-shadow: 0 0 5px var(--neon-cyan);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+      font-weight: 700;
+      padding: 5px 24px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    .btn-neon-cyan:hover {
+      background: var(--neon-cyan);
+      color: #000;
+      box-shadow: 0 0 25px var(--neon-cyan);
+      text-shadow: none;
+    }
+
+    .btn-neon-purple {
+      background: transparent;
+      color: var(--neon-purple);
+      border: 2px solid var(--neon-purple);
+      text-shadow: 0 0 5px var(--neon-purple);
+      box-shadow: 0 0 10px rgba(130, 80, 223, 0.2);
+      font-weight: 700;
+      padding: 10px 24px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    .btn-neon-purple:hover {
+      background: var(--neon-purple);
+      color: #fff;
+      box-shadow: 0 0 25px var(--neon-purple);
+      text-shadow: none;
+    }
+
+
+
+ /* --- GLASSMORPHIC COMPONENTS --- */
+
+    .card-glass {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .card-glass:hover {
+      transform: translateY(-8px);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 10px 30px rgba(0, 240, 255, 0.2);
+    }
+
+    .card-img-container {
+      position: relative;
+      overflow: hidden;
+      height: 220px;
+    }
+
+    .card-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card-glass:hover .card-img-container img {
+      transform: scale(1.1);
+    }
+
+    .badge-cyan {
+      background: rgba(0, 240, 255, 0.15);
+      color: var(--neon-cyan);
+      border: 1px solid var(--neon-cyan);
+      text-shadow: 0 0 3px var(--neon-cyan);
+      padding: 5px 12px;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+
+
+  /* ====== INTERACTIVE GLOW EFFECTS ====== */
+    .card-glass:hover {
+      transform: translateY(-8px) rotateX(1deg) rotateY(1deg);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 15px 30px rgba(0, 240, 255, 0.25);
+    }
+
+    .nav-link.active {
+      border-bottom: 2px solid var(--neon-cyan);
+      box-shadow: 0 4px 10px rgba(0, 240, 255, 0.1);
+    }
+
+    .pulse-cyan {
+      animation: pulseCyan 2s infinite;
+    }
+
+    @keyframes pulseCyan {
+
+      0%,
+      100% {
+        box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+      }
+
+      50% {
+        box-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
+      }
+    }
+
+
+
+
+ /* --- FOOTER --- */
+    footer {
+      background: #040508;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-link {
+      color: var(--text-gray);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--neon-cyan);
+    }
+
+
+
+
+
+
+
+
+    /* --- NEWS TICKER STYLES --- */
+
+    .ticker-wrap {
+      background: rgba(130, 80, 223, 0.15);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+      padding: 8px 0;
+      overflow: hidden;
+    }
+
+    .ticker-content {
+      display: inline-block;
+      white-space: nowrap;
+      padding-right: 100%;
+      animation: ticker 25s linear infinite;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      color: var(--neon-cyan);
+    }
+
+    @keyframes ticker {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+
+      100% {
+        transform: translate3d(-100%, 0, 0);
+      }
+    }
+
+
+
+    /* --- HERO BACKGROUND & PARALLAX --- */
+    .hero-section {
+      position: relative;
+      background: linear-gradient(rgba(7, 8, 13, 0.7), rgba(7, 8, 13, 0.95)), url('images/hero_banner.png') no-repeat center center;
+      background-size: cover;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      padding-top: 60px;
+    }
+
+    .hero-tagline {
+      font-size: 1.25rem;
+      letter-spacing: 4px;
+      color: var(--neon-cyan);
+      text-shadow: 0 0 5px rgba(0, 240, 255, 0.5);
+    }
+
+    .hero-title {
+      font-size: 4.5rem;
+      font-weight: 900;
+      text-shadow: 0 0 20px rgba(130, 80, 223, 0.8);
+      margin-bottom: 20px;
+    }
+
+
+   
+
+
+
+
+
+    /* --- SCHEDULE & METRICS STYLES --- */
+    .schedule-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(130, 80, 223, 0.1);
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .schedule-item:hover {
+      background: rgba(0, 240, 255, 0.04);
+      border-color: var(--neon-cyan);
+      transform: scale(1.02);
+    }
+
+    .metric-card {
+      background: rgba(20, 22, 33, 0.5);
+      border-top: 4px solid var(--neon-purple);
+      padding: 30px;
+      border-radius: 4px 4px 12px 12px;
+      text-align: center;
+    }
+
+    .metric-value {
+      font-size: 3rem;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 0 15px var(--neon-purple);
+    }
+
+
+  
+
+    input::placeholder {
+      color: var(--text-gray) !important;
+    }
+
+   
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-glass sticky-top py-2">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <img src="images/1.png" alt="Vortex Gaming logo" class="navbar-logo">
+      </a>
+
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="games.html">Games</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="tournaments.html">Tournaments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="store.html">Store</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="community.html">Community</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="blog.html">Blog &amp; career </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <a href="contact.html" class="nav-link px-2" title="Message Support"><i
+              class="fa-solid fa-envelope fs-5"></i></a>
+          <a href="store.html" class="nav-link px-2 position-relative" title="Store Cart"><i
+              class="fa-solid fa-cart-shopping fs-5"></i><span
+              class="position-absolute top-2 start-75 translate-middle badge rounded-circle bg-info text-black font-monospace"
+              id="cartNavCount" style="font-size:0.65rem;">0</span></a>
+          <button class="btn btn-outline-info btn-sm px-3" id="loginBtn">LOGIN</button>
+          <a href="community.html" class="btn btn-neon-cyan btn-sm px-3">JOIN HUB</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ==================== SCROLLING NEWS TICKER ==================== -->
+
+  <div class="ticker-wrap">
+    <div class="ticker-content">
+      <i class="fa-solid fa-triangle-exclamation me-1"></i> [LIVE NOW] Neon Drift Cup Semi-Finals stream has started!
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      <i class="fa-solid fa-gift me-1"></i> Use code VORTEX99 for 20% off all game expansion packs in the digital store!
+      &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+      <i class="fa-solid fa-server me-1"></i> Space Shooter matchmaking server update scheduled for June 12 at 04:00
+      UTC.
+    </div>
+  </div>
+
+
+
+  <!-- ==================== HERO SECTION ==================== -->
+
+  <header class="hero-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7">
+          <div class="hero-tagline mb-3 animate__animated animate__fadeInDown">
+            <i class="fa-solid fa-bolt me-2"></i> NEXT-GENERATION ENTERTAINMENT
+          </div>
+
+          <h1 class="hero-title display-3 text-white">
+            ENTER THE <span class="text-info" style="text-shadow: 0 0 15px var(--neon-cyan);">VORTEX</span> REALM
+          </h1>
+
+          <p class="hero-description text-white-50">
+            Welcome to the ultimate digital matrix. Vortex Gaming Hub represents an elite esports network and direct
+            publisher, serving millions of active competitors across standard-setting sci-fi shooters, cyberpunk racing
+            circuits, and runic RPG universes.
+          </p>
+
+          <!-- CTA buttons -->
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="games.html" class="btn btn-neon-cyan btn-lg px-4 py-3">
+              <i class="fa-solid fa-gamepad me-2"></i>LAUNCH CATALOG
+            </a>
+            <a href="tournaments.html" class="btn btn-neon-purple btn-lg px-4 py-3">
+              <i class="fa-solid fa-trophy me-2"></i>ENTER TOURNAMENT
+            </a>
+          </div>
+        </div>
+
+        <!-- Live stream teaser card -->
+        <div class="col-lg-5 mt-5 mt-lg-0">
+          <div class="card-glass p-4" style="border-color: var(--neon-pink);">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <span class="badge bg-danger text-white px-3 py-2"><i class="fa-solid fa-circle-play me-2"></i>VORTEX
+                LIVE</span>
+              <span class="text-white-50"><i class="fa-solid fa-eye text-info me-1"></i> 14.5K Watching</span>
+            </div>
+            <div class="position-relative overflow-hidden rounded mb-3" style="height: 200px;">
+              <img src="images/cyber_racing.png" class="w-100 h-100" style="object-fit: cover;" alt="Live Stream">
+              <div class="position-absolute top-50 left-50 translate-middle">
+                <i class="fa-solid fa-circle-play text-white display-3"
+                  style="cursor: pointer; filter: drop-shadow(0 0 10px var(--neon-pink));"></i>
+              </div>
+            </div>
+            <h3 class="h5 text-white mb-1">PRO LEAGUE: CYBER SHIFT DRIFT</h3>
+            <p class="text-muted small mb-0" style="color: var(--text-gray) !important;">Streamer
+              <strong>DriftKing_99</strong> is showcases custom vehicle chassis upgrades live on Server US-West-3.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+
+
+
+
+  <!-- ==================== LIVE STREAM CALENDAR ==================== -->
+  <section class="py-5" style="background: rgba(10, 11, 17, 0.4); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="row mb-5 text-center">
+        <div class="col-12">
+          <h2 class="display-6 text-white mb-2">WEEKLY STREAM SCHEDULE</h2>
+          <div
+            style="width: 80px; height: 4px; background: var(--neon-pink); margin: 0 auto; box-shadow: 0 0 8px var(--neon-pink);">
+          </div>
+          <p class="text-muted mt-3" style="color: var(--text-gray) !important;">Never miss a match. Follow our elite
+            guild creators and weekly cups.</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <!-- Monday -->
+        <div class="col-lg-3 col-md-6">
+          <div class="schedule-item p-3">
+            <span class="text-info font-monospace small">MON | 18:00 UTC</span>
+            <h4 class="h6 text-white mt-1 mb-2">Starfall Dev Diary</h4>
+            <p class="text-white-50 small mb-0">Meet the engineers behind the Starfall space textures update.</p>
+          </div>
+        </div>
+        <!-- Wednesday -->
+        <div class="col-lg-3 col-md-6">
+          <div class="schedule-item p-3" style="border-color: var(--neon-cyan);">
+            <span class="text-info font-monospace small">WED | 20:00 UTC</span>
+            <h4 class="h6 text-white mt-1 mb-2">Guild Showdown</h4>
+            <p class="text-white-50 small mb-0">Top clans go head-to-head in Eldoria dungeon speedruns.</p>
+          </div>
+        </div>
+        <!-- Friday -->
+        <div class="col-lg-3 col-md-6">
+          <div class="schedule-item p-3">
+            <span class="text-info font-monospace small">FRI | 21:00 UTC</span>
+            <h4 class="h6 text-white mt-1 mb-2">Neon Speed Run</h4>
+            <p class="text-white-50 small mb-0">Esports qualifiers streaming live racing bracket tournaments.</p>
+          </div>
+        </div>
+        <!-- Saturday -->
+        <div class="col-lg-3 col-md-6">
+          <div class="schedule-item p-3" style="border-color: var(--neon-pink);">
+            <span class="text-info font-monospace small">SAT | 15:00 UTC</span>
+            <h4 class="h6 text-white mt-1 mb-2">Global Championship</h4>
+            <p class="text-white-50 small mb-0">Grand finals broadcasts containing interactive drops and codes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="py-5">
+    <div class="container">
+      <div class="row mb-5 text-center">
+        <div class="col-12">
+          <h2 class="display-5 text-white mb-2">FEATURED PROJECTS</h2>
+          <div
+            style="width: 80px; height: 4px; background: var(--neon-cyan); margin: 0 auto; box-shadow: 0 0 8px var(--neon-cyan);">
+          </div>
+          <p class="text-muted mt-3" style="color: var(--text-gray) !important;">Discover state-of-the-art gaming
+            experiences built with visual perfection.</p>
+        </div>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <!-- Game 1 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass">
+            <div class="card-img-container">
+              <img src="images/space_shooter.png" alt="Sci-Fi Space Shooter">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3">Sci-Fi Shooter</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h4 text-white card-title">Starfall Vanguard</h3>
+              <p class="card-text text-white-50">Fight for galactic dominance in a fast-paced interstellar multiplayer
+                combat system with stellar engine effects.</p>
+              <div class="d-flex justify-content-between align-items-center mt-4">
+                <span class="text-info"><i class="fa-solid fa-star text-warning me-1"></i> 4.9 Rating</span>
+                <a href="games.html" class="btn btn-neon-cyan btn-sm">Explore</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game 2 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass">
+            <div class="card-img-container">
+              <img src="images/shooter.avif" alt="Cyber Racing Game">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3"
+                style="border-color: var(--neon-purple); color: var(--neon-purple); text-shadow: 0 0 3px var(--neon-purple);">Racing</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h4 text-white card-title">Neon Drift 2099</h3>
+              <p class="card-text text-white-50">Command rocket-fueled hypercars along gravity-defying neon high-speed
+                racing circuits. Build your legacy.</p>
+              <div class="d-flex justify-content-between align-items-center mt-4">
+                <span class="text-info"><i class="fa-solid fa-star text-warning me-1"></i> 4.8 Rating</span>
+                <a href="games.html" class="btn btn-neon-purple btn-sm">Explore</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game 3 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass">
+            <div class="card-img-container">
+              <img src="images/fantasy_rpg.png" alt="Fantasy RPG">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3">Fantasy RPG</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h4 text-white card-title">Chronicles of Eldoria</h3>
+              <p class="card-text text-white-50">Forge your sword, cast legendary runic magic, and explore vast ruinous
+                lands filled with deep secrets and dangers.</p>
+              <div class="d-flex justify-content-between align-items-center mt-4">
+                <span class="text-info"><i class="fa-solid fa-star text-warning me-1"></i> 4.7 Rating</span>
+                <a href="games.html" class="btn btn-neon-cyan btn-sm">Explore</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Game 4 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass">
+            <div class="card-img-container">
+              <img src="images/Y10S2-1.avif" alt="Nova Strike Protocol">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3">Sci-Fi Shooter</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h4 text-white card-title">Nova Strike Protocol</h3>
+              <p class="card-text text-white-50">Deep-space tactical combat with squad-based operations across hostile alien territories. Master advanced weapons and coordinate team strategies.</p>
+              <div class="d-flex justify-content-between align-items-center mt-4">
+                <span class="text-info"><i class="fa-solid fa-star text-warning me-1"></i> 4.6 Rating</span>
+                <a href="games.html" class="btn btn-neon-cyan btn-sm">Explore</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game 5-->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass">
+            <div class="card-img-container">
+              <img src="images/tc-franchise.avif" alt="Velocity X: Overdrive">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3"
+                style="border-color: var(--neon-purple); color: var(--neon-purple); text-shadow: 0 0 3px var(--neon-purple);">Racing</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h4 text-white card-title">Velocity X: Overdrive</h3>
+              <p class="card-text text-white-50">Extreme street racing through futuristic megacities with customizable vehicles, nitro boost systems, and competitive multiplayer tournaments.</p>
+              <div class="d-flex justify-content-between align-items-center mt-4">
+                <span class="text-info"><i class="fa-solid fa-star text-warning me-1"></i> 4.7 Rating</span>
+                <a href="games.html" class="btn btn-neon-purple btn-sm">Explore</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game 6 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass">
+            <div class="card-img-container">
+              <img src="images/R6_KEYART_960x540.avif" alt="Legends of Aethermoor">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3">Fantasy RPG</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h4 text-white card-title">Legends of Aethermoor</h3>
+              <p class="card-text text-white-50">Epic fantasy adventure with ancient dungeons, dragon encounters, and a rich mythology. Collect powerful artifacts and shape your legend.</p>
+              <div class="d-flex justify-content-between align-items-center mt-4">
+                <span class="text-info"><i class="fa-solid fa-star text-warning me-1"></i> 4.8 Rating</span>
+                <a href="games.html" class="btn btn-neon-cyan btn-sm">Explore</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Game 7 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass">
+            <div class="card-img-container">
+              <img src="images/11.avif" alt="Quantum Assault">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3">Sci-Fi Shooter</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h4 text-white card-title">Quantum Assault</h3>
+              <p class="card-text text-white-50">Next-gen first-person shooter with quantum weapons, dimension-hopping mechanics, and intense competitive esports rankings and tournaments.</p>
+              <div class="d-flex justify-content-between align-items-center mt-4">
+                <span class="text-info"><i class="fa-solid fa-star text-warning me-1"></i> 4.9 Rating</span>
+                <a href="games.html" class="btn btn-neon-cyan btn-sm">Explore</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game 8-->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass">
+            <div class="card-img-container">
+              <img src="images/12.jpg" alt="Turbo Nexus Racing">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3"
+                style="border-color: var(--neon-purple); color: var(--neon-purple); text-shadow: 0 0 3px var(--neon-purple);">Racing</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h4 text-white card-title">Turbo Nexus Racing</h3>
+              <p class="card-text text-white-50">Revolutionary hover-car racing simulator with weather dynamics, track deformation, and AI rivals that learn your driving patterns in real-time.</p>
+              <div class="d-flex justify-content-between align-items-center mt-4">
+                <span class="text-info"><i class="fa-solid fa-star text-warning me-1"></i> 4.5 Rating</span>
+                <a href="games.html" class="btn btn-neon-purple btn-sm">Explore</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game 9 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass">
+            <div class="card-img-container">
+              <img src="images/13.jpg" alt="Rune Destiny Saga">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3">Fantasy RPG</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h4 text-white card-title">Rune Destiny Saga</h3>
+              <p class="card-text text-white-50">Immersive fantasy odyssey with branching narratives, player-driven quests, and cooperative raid dungeons featuring mythic bosses and rare loot systems.</p>
+              <div class="d-flex justify-content-between align-items-center mt-4">
+                <span class="text-info"><i class="fa-solid fa-star text-warning me-1"></i> 4.9 Rating</span>
+                <a href="games.html" class="btn btn-neon-cyan btn-sm">Explore</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game 10-->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass">
+            <div class="card-img-container">
+              <img src="images/23.avif" alt="Void Commander">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3">Sci-Fi Shooter</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h4 text-white card-title">Void Commander</h3>
+              <p class="card-text text-white-50">Strategic space warfare featuring massive fleet battles, resource management, and player-driven galactic conquest with dynamic server events.</p>
+              <div class="d-flex justify-content-between align-items-center mt-4">
+                <span class="text-info"><i class="fa-solid fa-star text-warning me-1"></i> 4.8 Rating</span>
+                <a href="games.html" class="btn btn-neon-cyan btn-sm">Explore</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game 11-->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass">
+            <div class="card-img-container">
+              <img src="images/24.avif" alt="Cyber Sprint League">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3"
+                style="border-color: var(--neon-purple); color: var(--neon-purple); text-shadow: 0 0 3px var(--neon-purple);">Racing</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h4 text-white card-title">Cyber Sprint League</h3>
+              <p class="card-text text-white-50">Professional esports racing circuit with global tournaments, professional team contracts, and career mode progression with realistic mechanics.</p>
+              <div class="d-flex justify-content-between align-items-center mt-4">
+                <span class="text-info"><i class="fa-solid fa-star text-warning me-1"></i> 4.7 Rating</span>
+                <a href="games.html" class="btn btn-neon-purple btn-sm">Explore</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game 12 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass">
+            <div class="card-img-container">
+              <img src="images/25.avif" alt="Mystic Realms Online">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3">Fantasy RPG</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h4 text-white card-title">Mystic Realms Online</h3>
+              <p class="card-text text-white-50">Massively multiplayer fantasy world with persistent player guilds, kingdom warfare, enchantment crafting systems, and monthly server events.</p>
+              <div class="d-flex justify-content-between align-items-center mt-4">
+                <span class="text-info"><i class="fa-solid fa-star text-warning me-1"></i> 4.8 Rating</span>
+                <a href="games.html" class="btn btn-neon-cyan btn-sm">Explore</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+  <!-- ==================== ECOSYSTEM METRICS ==================== -->
+  <section class="py-5"
+    style="background: rgba(10, 11, 17, 0.6); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="row mb-5 text-center">
+        <div class="col-12">
+          <h2 class="display-6 text-white mb-2">VORTEX CORE METRICS</h2>
+          <div
+            style="width: 80px; height: 4px; background: var(--neon-cyan); margin: 0 auto; box-shadow: 0 0 8px var(--neon-cyan);">
+          </div>
+          <p class="text-muted mt-3" style="color: var(--text-gray) !important;">Verified network performance and
+            activity stats across global databases.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3 col-sm-6">
+          <div class="metric-card">
+            <div class="metric-value">1.8M+</div>
+            <h3 class="h6 text-info mt-2">Active Accounts</h3>
+            <p class="text-white-50 small mb-0">Registered global players across console and PC servers.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-sm-6">
+          <div class="metric-card" style="border-top-color: var(--neon-cyan);">
+            <div class="metric-value" style="text-shadow: 0 0 15px var(--neon-cyan);">450K</div>
+            <h3 class="h6 text-info mt-2">Concurrent Users</h3>
+            <p class="text-white-50 small mb-0">Peak weekend active connections serving smooth matchmaking.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-sm-6">
+          <div class="metric-card" style="border-top-color: var(--neon-pink);">
+            <div class="metric-value" style="text-shadow: 0 0 15px var(--neon-pink);">24/7</div>
+            <h3 class="h6 text-info mt-2">DDoS Protection</h3>
+            <p class="text-white-50 small mb-0">Hardware-level firewalls monitoring server latency logs.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-sm-6">
+          <div class="metric-card">
+            <div class="metric-value">$250K</div>
+            <h3 class="h6 text-info mt-2">Annual Grants</h3>
+            <p class="text-white-50 small mb-0">Direct financial awards supporting independent guild leaders.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <section class="py-5">
+    <div class="container">
+      <div class="row mb-5 text-center">
+        <div class="col-12">
+          <h2 class="display-6 text-white mb-2">PRO-GAMER TESTIMONIALS</h2>
+          <div
+            style="width: 80px; height: 4px; background: var(--neon-purple); margin: 0 auto; box-shadow: 0 0 8px var(--neon-purple);">
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Review 1 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card-glass p-4 border-2">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <i class="fa-solid fa-shield text-info fs-2"></i>
+              <div>
+                <h4 class="h6 text-white mb-0">Zenith_Tactician</h4>
+                <p class="text-muted small mb-0">Captain, Team Vanguard Elite</p>
+              </div>
+            </div>
+            <p class="text-white-50 small mb-0">
+              "The lag-free matchmaking code in Starfall Vanguard is unlike any other esports engine. We hosted our
+              64-team custom brackets with zero disconnects. Absolute standard-setting framework."
+            </p>
+          </div>
+        </div>
+        <!-- Review 2 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card-glass p-4 border-2" style="border-color: var(--neon-cyan);">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <i class="fa-solid fa-gear text-info fs-2"></i>
+              <div>
+                <h4 class="h6 text-white mb-0">Hyper_Drift</h4>
+                <p class="text-muted small mb-0">Rank #2, Drift League</p>
+              </div>
+            </div>
+            <p class="text-white-50 small mb-0">
+              "Neon Drift 2099 custom vehicle upgrades are intensely detailed. Tuning suspension overrides and battery
+              parameters directly impacts cornering on neon tracks. Best physics engine in years."
+            </p>
+          </div>
+        </div>
+        <!-- Review 3 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card-glass p-4 border-2">
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <i class="fa-solid fa-wand-magic-sparkles text-info fs-2"></i>
+              <div>
+                <h4 class="h6 text-white mb-0">Runic_Sage</h4>
+                <p class="text-muted small mb-0">Guild Leader, Eldoria Loremasters</p>
+              </div>
+            </div>
+            <p class="text-white-50 small mb-0">
+              "The massive multiplayer environment in Eldoria handles raid bosses and magic particle rendering smoothly
+              even during 100-player encounters. The community-guild management tools are top-tier."
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+  <!-- ==================== SPECIAL OFFER BOX ==================== -->
+  <section class="py-5">
+    <div class="container">
+      <div class="card card-glass p-0 border-0"
+        style="background: linear-gradient(135deg, rgba(130, 80, 223, 0.2) 0%, rgba(0, 240, 255, 0.1) 100%); border-radius: 20px; overflow: hidden; box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);">
+        <div class="row g-0 align-items-center">
+          <div class="col-lg-6 p-5">
+            <span class="badge badge-cyan mb-3">LIMITED TIME OFFER</span>
+            <h2 class="display-6 text-white mb-3">VORTEX <span class="text-info"
+                style="text-shadow: 0 0 10px var(--neon-cyan);">PREMIUM PASS</span></h2>
+            <p class="text-white-50 mb-4">Unlock exclusive neon skins, priority matchmaking across all servers, and an
+              initial 5,000 Vortex Credits to jumpstart your galactic journey.</p>
+            <ul class="list-unstyled text-white mb-4">
+              <li class="mb-2"><i class="fa-solid fa-check text-info me-2"></i> Exclusive Cyber-Fox Avatar</li>
+              <li class="mb-2"><i class="fa-solid fa-check text-info me-2"></i> Ad-free Live Streams</li>
+              <li class="mb-2"><i class="fa-solid fa-check text-info me-2"></i> VIP Discord Role</li>
+            </ul>
+            <a href="store.html" class="btn btn-neon-cyan btn-lg">CLAIM NOW</a>
+          </div>
+          <div class="col-lg-6 d-none d-lg-block position-relative"
+            style="min-height: 300px; width: 500px; background:rgb(189, 133, 2); border: 1px solid rgb(0, 240, 255); border-radius: 10px; overflow: hidden; box-shadow: 0 0 100px 10px rgba(0, 240, 255, 0.2);">
+            <div class="position-absolute top-50 start-50 translate-middle text-center pulse-cyan"
+              style="border-radius: 50%; padding: 30px; background: rgba(0, 240, 255, 0.05);">
+              <i class="fa-solid fa-gem text-info"
+                style="font-size: 7rem;  filter: drop-shadow(0 0 25px var(--neon-cyan));"></i>
+            </div>
+            <p class="text-black"
+              style="text-shadow: 0 0 10px var(--neon-cyan) ; text-align: center; position: absolute; bottom: 5px; width: 100%; font-weight: bold;">
+              Exclusive Vortex Premium Pass</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+  <section class="py-5" style="border-top: 1px solid var(--border-color); background: rgba(10, 11, 17, 0.25);">
+    <div class="container">
+      <div class="row mb-5 text-center">
+        <div class="col-12">
+          <h2 class="display-6 text-white mb-2">UPCOMING NEXUS PROJECTS</h2>
+          <div
+            style="width: 80px; height: 4px; background: var(--neon-pink); margin: 0 auto; box-shadow: 0 0 8px var(--neon-pink);">
+          </div>
+          <p class="text-muted mt-3" style="color: var(--text-gray) !important;">Behold the next dimension of Vortex
+            gaming. Early alpha concepts in active development.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <!-- Project 1 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass">
+            <div class="card-img-container">
+              <img src="./images/14.jpg" style="filter: hue-rotate(150deg) brightness(0.9);" alt="Void Tactics">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3">Tactical Strategy</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h5 text-white">Void Tactics</h3>
+              <p class="text-white-50 small">Command large-scale starship armadas across procedurally generated rift
+                quadrants. Base building, sector control, and dynamic weather.</p>
+              <span class="text-info small"><i class="fa-solid fa-calendar me-1"></i> Launching Late 2026</span>
+            </div>
+          </div>
+        </div>
+        <!-- Project 2 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass" style="border-color: var(--neon-purple);">
+            <div class="card-img-container">
+              <img src="./images/15.avif" style="filter: hue-rotate(280deg) saturate(1.2);" alt="Shadow Protocol">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3"
+                style="border-color: var(--neon-purple); color: var(--neon-purple); text-shadow: 0 0 3px var(--neon-purple);">Stealth
+                Action</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h5 text-white">Shadow Protocol</h3>
+              <p class="text-white-50 small">Infiltrate high-security corporate network towers in virtual sandbox nodes.
+                Hacking mini-games, grapple guns, and adaptive AI patrols.</p>
+              <span class="text-info small"><i class="fa-solid fa-calendar me-1"></i> Alpha Phase S2 2026</span>
+            </div>
+          </div>
+        </div>
+        <!-- Project 3 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass">
+            <div class="card-img-container">
+              <img src="./images/16.avif" style="filter: grayscale(0.2) contrast(1.2) hue-rotate(60deg);"
+                alt="Rune Fall">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3">ARPG Arena</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h5 text-white">Rune Fall</h3>
+              <p class="text-white-50 small">Fight fast-paced competitive gladiator battles using elemental weapons and
+                customizable rune cards in seasonal PVP leagues.</p>
+              <span class="text-info small"><i class="fa-solid fa-calendar me-1"></i> Beta Signups S3 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass">
+            <div class="card-img-container">
+              <img src="./images/17.avif" style="filter: hue-rotate(150deg) brightness(0.9);" alt="Nexus Commander">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3">Tactical Strategy</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h5 text-white">Nexus Commander: Deep Space</h3>
+              <p class="text-white-50 small">Lead interstellar expeditions across uncharted dimensions. Manage resources, diplomacy, and research technologies in real-time strategy battles.</p>
+              <span class="text-info small"><i class="fa-solid fa-calendar me-1"></i> Launching Q4 2026</span>
+            </div>
+          </div>
+        </div>
+        <!-- Project 5-->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass" style="border-color: var(--neon-purple);">
+            <div class="card-img-container">
+              <img src="./images/18.avif" style="filter: hue-rotate(280deg) saturate(1.2);" alt="Cipher Ops">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3"
+                style="border-color: var(--neon-purple); color: var(--neon-purple); text-shadow: 0 0 3px var(--neon-purple);">Stealth
+                Action</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h5 text-white">Cipher Ops: Espionage</h3>
+              <p class="text-white-50 small">Covert intelligence missions across cybernetic governments. Advanced surveillance tools, hacking sequences, and morally-complex storyline branching.</p>
+              <span class="text-info small"><i class="fa-solid fa-calendar me-1"></i> Beta Launch Q2 2026</span>
+            </div>
+          </div>
+        </div>
+        <!-- Project 6 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass">
+            <div class="card-img-container">
+              <img src="./images/19.avif" style="filter: grayscale(0.2) contrast(1.2) hue-rotate(60deg);"
+                alt="Valor Arena">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3">ARPG Arena</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h5 text-white">Valor Arena: Champion Legacy</h3>
+              <p class="text-white-50 small">Legendary combat tournament where fighters rise through ranks. Forge unique weapons, master ancient techniques, and compete for eternal glory.</p>
+              <span class="text-info small"><i class="fa-solid fa-calendar me-1"></i> Public Preview Q3 2026</span>
+            </div>
+          </div>
+        </div>
+        <!-- Project 7 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass">
+            <div class="card-img-container">
+              <img src="./images/20.avif" style="filter: hue-rotate(150deg) brightness(0.9);" alt="Titan Strategy">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3">Tactical Strategy</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h5 text-white">Titan Strategy: Empire Builders</h3>
+              <p class="text-white-50 small">Build megacities and trade empires with innovative mechanics. Engage in diplomatic negotiations, economic competition, and strategic warfare.</p>
+              <span class="text-info small"><i class="fa-solid fa-calendar me-1"></i> Early Access Q1 2027</span>
+            </div>
+          </div>
+        </div>
+        <!-- Project 8 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass" style="border-color: var(--neon-purple);">
+            <div class="card-img-container">
+              <img src="./images/21.avif" style="filter: hue-rotate(280deg) saturate(1.2);" alt="Phantom Strikes">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3"
+                style="border-color: var(--neon-purple); color: var(--neon-purple); text-shadow: 0 0 3px var(--neon-purple);">Stealth
+                Action</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h5 text-white">Phantom Strikes</h3>
+              <p class="text-white-50 small">Assassination contracts across neon-lit megacities. Dynamic AI systems adapt to your playstyle. Multiple solutions to every objective.</p>
+              <span class="text-info small"><i class="fa-solid fa-calendar me-1"></i> Alpha Test S1 2026</span>
+            </div>
+          </div>
+        </div>
+        <!-- Project 9 -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card card-glass">
+            <div class="card-img-container">
+              <img src="./images/22.avif" style="filter: grayscale(0.2) contrast(1.2) hue-rotate(60deg);"
+                alt="Eclipse Duel">
+              <span class="badge badge-cyan position-absolute top-3 end-3 m-3">ARPG Arena</span>
+            </div>
+            <div class="card-body p-4">
+              <h3 class="h5 text-white">Eclipse Duel: Combat Royale</h3>
+              <p class="text-white-50 small">Battle royale meets tactical RPG. Survive shrinking arenas while mastering unique hero abilities and collecting powerful artifacts.</p>
+              <span class="text-info small"><i class="fa-solid fa-calendar me-1"></i> Closed Beta Q2 2026</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+  <!-- ==================== NEWSLETTER SECTION ==================== -->
+
+  <section class="py-5 bg-opacity-25" style="background-color: rgba(20, 22, 33, 0.4);">
+    <div class="container">
+      <div class="card card-glass p-5 text-center"
+        style="background: radial-gradient(circle, rgba(130, 80, 223, 0.1) 0%, rgba(7, 8, 13, 0.8) 100%); border-color: var(--neon-cyan);">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <i class="fa-regular fa-envelope text-info mb-4"
+              style="font-size: 3rem; text-shadow: 0 0 10px var(--neon-cyan);"></i>
+            <h2 class="text-white mb-3">SUBSCRIBE TO OUR NEWSLETTER</h2>
+            <p class="text-white-50 mb-4">Get the latest news, updates, tournament announcements, and exclusive discount
+              codes directly to your inbox.</p>
+
+            <form class="row g-3 justify-content-center">
+              <div class="col-md-8">
+                <input type="email" class="form-control news-input" placeholder="Enter your email address"
+                  style="background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-color); color: #fff; padding: 12px 20px;"
+                  required>
+              </div>
+              <div class="col-md-4">
+                <button type="submit" class="btn btn-neon-cyan w-100 py-3">SUBSCRIBE</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-5 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Logo Column -->
+        <div class="col-lg-4">
+          <a class="navbar-brand d-flex align-items-center mb-3" href="index.html" style="font-size: 1.8rem;">
+            <i class="fa-solid fa-crosshairs me-2 text-info"></i>VORTEX
+          </a>
+          <p class="text-white-50 mb-4">The ultimate nexus for high-end gaming projects, tournaments, and a massive
+            community hub.</p>
+          <div class="d-flex gap-3">
+            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"
+              style="width: 40px; height: 40px; line-height: 28px;"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"
+              style="width: 40px; height: 40px; line-height: 28px;"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"
+              style="width: 40px; height: 40px; line-height: 28px;"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"
+              style="width: 40px; height: 40px; line-height: 28px;"><i class="fa-brands fa-twitch"></i></a>
+          </div>
+        </div>
+
+        <!-- Sitemap -->
+        <div class="col-md-4 col-lg-2 offset-lg-1">
+          <h4 class="h5 text-white mb-3">SITEMAP</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="games.html" class="footer-link">Games Catalog</a></li>
+            <li><a href="tournaments.html" class="footer-link">Tournaments</a></li>
+            <li><a href="store.html" class="footer-link">Digital Store</a></li>
+            <li><a href="community.html" class="footer-link">Community Hub</a></li>
+            <li><a href="about.html" class="footer-link">About Us</a></li>
+
+          </ul>
+        </div>
+
+        <!-- Games -->
+        <div class="col-md-4 col-lg-2">
+          <h4 class="h5 text-white mb-3">OUR GAMES</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="games.html" class="footer-link">Starfall Vanguard</a></li>
+            <li><a href="games.html" class="footer-link">Neon Drift 2099</a></li>
+            <li><a href="games.html" class="footer-link">Chronicles of Eldoria</a></li>
+            <li><a href="games.html" class="footer-link">Cyber Arena</a></li>
+            <li><a href="games.html" class="footer-link">Void Tactics</a></li>
+            <li><a href="games.html" class="footer-link">Shadow Protocol</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="col-md-4 col-lg-3">
+          <h4 class="h5 text-white mb-3">CONTACT</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2 text-white-50">
+            <li><i class="fa-solid fa-location-dot text-info me-2"></i> 742 Cyber Plaza, Neon City</li>
+            <li><i class="fa-solid fa-phone text-info me-2"></i> +1 (555) 234-5678</li>
+            <li><i class="fa-solid fa-envelope text-info me-2"></i> support@vortexgaming.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="my-4" style="border-color: rgb(85, 136, 255)">
+
+      <div class="row">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="text-white-50 mb-0">&copy; 2026 Vortex Gaming Hub. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
+          <a href="#" class="footer-link me-3 small">Terms of Service</a>
+          <a href="#" class="footer-link small">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-g6Q2xJWx4JTf6Gp2XnR5pklXNFS7B3ox3okRrJzKInuW5pVxHOg4kAKJCVsFz7wP" crossorigin="anonymous">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

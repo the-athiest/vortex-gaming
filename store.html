@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VORTEX GAMING</title>
+  <!-- Fallback for older browsers: request root favicon.ico if present -->
+  <link rel="shortcut icon" href="./images/download.jpg" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap"
+    rel="stylesheet">
+    
+
+  <style>
+     :root {
+      --neon-cyan: #00f0ff;
+      --neon-purple: #8250df;
+      --neon-pink: #ff007f;
+      --neon-green: #39ff14;
+      --neon-gold: #ffd700;
+      --dark-bg: #07080d;
+      --card-bg: rgba(20, 22, 33, 0.6);
+      --border-color: rgba(130, 80, 223, 0.2);
+      --text-gray: #a0aec0;
+    }
+
+    body {
+      background-color: var(--dark-bg);
+      color: #e2e8f0;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 2px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    a,
+    button,
+    .card-glass {
+      transition: all 0.3s ease-in-out;
+    }
+
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--dark-bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--neon-purple);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--neon-cyan);
+    }
+
+
+
+    .navbar-glass {
+      background: rgba(7, 8, 13, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #fff !important;
+      text-shadow: 0 0 10px var(--neon-purple);
+    }
+
+    .navbar-brand img.navbar-logo {
+      max-height: 50px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-link {
+      color: #e2e8f0 !important;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 8px 12px !important;
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--neon-cyan) !important;
+      text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+    }
+
+
+    /* --- NEON BUTTONS --- */
+    .btn-neon-cyan {
+      background: transparent;
+      color: var(--neon-cyan);
+      border: 2px solid var(--neon-cyan);
+      text-shadow: 0 0 5px var(--neon-cyan);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+      font-weight: 700;
+      padding: 5px 24px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    .btn-neon-cyan:hover {
+      background: var(--neon-cyan);
+      color: #000;
+      box-shadow: 0 0 25px var(--neon-cyan);
+      text-shadow: none;
+    }
+
+    .btn-neon-purple {
+      background: transparent;
+      color: var(--neon-purple);
+      border: 2px solid var(--neon-purple);
+      text-shadow: 0 0 5px var(--neon-purple);
+      box-shadow: 0 0 10px rgba(130, 80, 223, 0.2);
+      font-weight: 700;
+      padding: 10px 24px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    .btn-neon-purple:hover {
+      background: var(--neon-purple);
+      color: #fff;
+      box-shadow: 0 0 25px var(--neon-purple);
+      text-shadow: none;
+    }
+
+
+
+ /* --- GLASSMORPHIC COMPONENTS --- */
+
+    .card-glass {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .card-glass:hover {
+      transform: translateY(-8px);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 10px 30px rgba(0, 240, 255, 0.2);
+    }
+
+    .card-img-container {
+      position: relative;
+      overflow: hidden;
+      height: 220px;
+    }
+
+    .card-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card-glass:hover .card-img-container img {
+      transform: scale(1.1);
+    }
+
+    .badge-cyan {
+      background: rgba(0, 240, 255, 0.15);
+      color: var(--neon-cyan);
+      border: 1px solid var(--neon-cyan);
+      text-shadow: 0 0 3px var(--neon-cyan);
+      padding: 5px 12px;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+
+
+  /* ====== INTERACTIVE GLOW EFFECTS ====== */
+    .card-glass:hover {
+      transform: translateY(-8px) rotateX(1deg) rotateY(1deg);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 15px 30px rgba(0, 240, 255, 0.25);
+    }
+
+    .nav-link.active {
+      border-bottom: 2px solid var(--neon-cyan);
+      box-shadow: 0 4px 10px rgba(0, 240, 255, 0.1);
+    }
+
+    .pulse-cyan {
+      animation: pulseCyan 2s infinite;
+    }
+
+    @keyframes pulseCyan {
+
+      0%,
+      100% {
+        box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+      }
+
+      50% {
+        box-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
+      }
+    }
+
+
+
+
+ /* --- FOOTER --- */
+    footer {
+      background: #040508;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-link {
+      color: var(--text-gray);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--neon-cyan);
+    }
+
+
+
+
+    /* ====== PAGE HEADER WITH ANIMATED GRADIENT ====== */
+    .page-header {
+      background: linear-gradient(rgba(7, 8, 13, 0.75), rgba(7, 8, 13, 0.95)), url(./images/118.avif) no-repeat center center;
+      background-size: cover;
+      padding: 110px 0 60px 0;
+      border-bottom: 1px solid var(--border-color);
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple), var(--neon-pink), var(--neon-cyan));
+      animation: gradientSlide 4s linear infinite;
+    }
+    @keyframes gradientSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+
+
+        /* ====== GLASSMORPHIC GAME CARDS ====== */
+    .card-glass {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      height: 100%;
+    }
+    .card-glass:hover {
+      transform: translateY(-8px);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 15px 35px rgba(0, 240, 255, 0.2);
+    }
+
+    .card-img-container {
+      position: relative;
+      overflow: hidden;
+      height: 200px;
+    }
+    .card-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform 0.5s ease;
+    }
+    .card-glass:hover .card-img-container img {
+      transform: scale(1.1);
+    }
+
+    .badge-cyan {
+      background: rgba(0, 240, 255, 0.15);
+      color: var(--neon-cyan);
+      border: 1px solid var(--neon-cyan);
+      text-shadow: 0 0 3px var(--neon-cyan);
+      padding: 5px 12px;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* ====== CART BUTTON FLOATER ====== */
+    .cart-float-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1030;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--neon-purple);
+      border: 2px solid var(--neon-cyan);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 0 15px var(--neon-purple);
+      cursor: pointer;
+    }
+    .cart-float-btn:hover {
+      background: var(--neon-cyan);
+      color: #000;
+      box-shadow: 0 0 25px var(--neon-cyan);
+      transform: scale(1.1);
+    }
+    .cart-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: var(--neon-pink);
+      color: #fff;
+      border-radius: 50%;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      border: 1px solid #fff;
+    }
+
+    /* ====== GLOW OFFCANVAS DRAWER ====== */
+    .offcanvas-glass {
+      background: rgba(15, 17, 26, 0.98) !important;
+      backdrop-filter: blur(15px);
+      border-left: 2px solid var(--neon-purple) !important;
+      color: #e2e8f0;
+    }
+    .offcanvas-header {
+      border-bottom: 1px solid rgba(130, 80, 223, 0.3);
+    }
+    .cart-item-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(130, 80, 223, 0.2);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .cart-item-img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border-color);
+    }
+
+        /* ====== FEATURED BUNDLE SECTION ====== */
+    .featured-bundle-card {
+      background: linear-gradient(135deg, rgba(20, 22, 33, 0.9), rgba(130, 80, 223, 0.15));
+      border: 2px solid var(--neon-purple);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(130, 80, 223, 0.25);
+    }
+    .featured-bundle-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .badge-discount {
+      background: var(--neon-pink);
+      color: #fff;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+      padding: 8px 16px;
+      border-radius: 4px;
+      box-shadow: 0 0 15px var(--neon-pink);
+      letter-spacing: 1px;
+    }
+
+
+
+
+/* ====== BENEFITS & TRUST CARDS ====== */
+    .benefit-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 30px 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .benefit-card:hover {
+      background: rgba(130, 80, 223, 0.05);
+      border-color: rgba(130, 80, 223, 0.4);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(130, 80, 223, 0.15);
+    }
+    .benefit-icon {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.3));
+    }
+
+
+    /* ====== REDEMPTION PROCESS STEPS ====== */
+    .step-node {
+      position: relative;
+      background: rgba(20, 22, 33, 0.8);
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+    .step-node:hover {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.15);
+      transform: translateY(-3px);
+    }
+    .step-number {
+      position: absolute;
+      top: -20px;
+      left: 20px;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      color: #fff;
+      font-size: 1.2rem;
+      border: 2px solid var(--dark-bg);
+      box-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
+    }
+
+
+     /* ====== VIP BANNER ====== */
+    .vip-banner {
+      background: linear-gradient(135deg, rgba(7, 8, 13, 0.95), rgba(20, 22, 33, 0.9)), url(./images/cyber_racing.png) no-repeat center center;
+      background-size: cover;
+      border: 2px solid var(--neon-cyan);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
+    }
+    .vip-banner::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent 40%, rgba(255, 0, 127, 0.1));
+      pointer-events: none;
+    }
+    .text-gradient-vip {
+      background: linear-gradient(135deg, var(--neon-cyan), #ffffff, var(--neon-pink));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+    }
+
+     /* ====== FAQ ACCORDION ====== */
+    .accordion-glass {
+      --bs-accordion-bg: rgba(20, 22, 33, 0.4);
+      --bs-accordion-color: #e2e8f0;
+      --bs-accordion-border-color: rgba(130, 80, 223, 0.2);
+      --bs-accordion-btn-color: #fff;
+      --bs-accordion-btn-bg: rgba(20, 22, 33, 0.6);
+      --bs-accordion-active-color: var(--neon-cyan);
+      --bs-accordion-active-bg: rgba(130, 80, 223, 0.15);
+      --bs-accordion-btn-focus-border-color: var(--neon-cyan);
+      --bs-accordion-btn-focus-box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+    }
+    .accordion-item {
+      background-color: var(--bs-accordion-bg) !important;
+      border: 1px solid var(--bs-accordion-border-color) !important;
+      border-radius: 12px !important;
+      margin-bottom: 15px;
+      overflow: hidden;
+    }
+    .accordion-button {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background-color: var(--bs-accordion-btn-bg) !important;
+      color: var(--bs-accordion-btn-color) !important;
+      border: none;
+      padding: 20px;
+    }
+    .accordion-button:not(.collapsed) {
+      color: var(--bs-accordion-active-color) !important;
+      background-color: var(--bs-accordion-active-bg) !important;
+      box-shadow: inset 0 -1px 0 rgba(130, 80, 223, 0.2);
+    }
+    .accordion-button::after {
+      filter: invert(1);
+    }
+    .accordion-button:focus {
+      box-shadow: var(--bs-accordion-btn-focus-box-shadow) !important;
+      border-color: var(--bs-accordion-btn-focus-border-color) !important;
+    }
+    .accordion-body {
+      background-color: rgba(7, 8, 13, 0.5) !important;
+      color: var(--text-gray);
+      line-height: 1.6;
+    }
+
+    /* ====== TESTIMONIALS ====== */
+    .review-card {
+      background: rgba(20, 22, 33, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      height: 100%;
+      position: relative;
+    }
+    .review-card::before {
+      content: '\f10d';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 3rem;
+      color: rgba(130, 80, 223, 0.08);
+      pointer-events: none;
+    }
+    .review-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid var(--neon-cyan);
+      object-fit: cover;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+    }
+
+
+
+</style>
+
+
+</head>
+
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-glass sticky-top py-2">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <img src="images/1.png" alt="Vortex Gaming logo" class="navbar-logo">
+      </a>
+
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="games.html">Games</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="tournaments.html">Tournaments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="store.html">Store</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="community.html">Community</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="blog.html">Blog &amp; career </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html">Contact</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <a href="contact.html" class="nav-link px-2" title="Message Support"><i
+              class="fa-solid fa-envelope fs-5"></i></a>
+          <a href="store.html" class="nav-link px-2 position-relative" title="Store Cart"><i
+              class="fa-solid fa-cart-shopping fs-5"></i><span
+              class="position-absolute top-2 start-75 translate-middle badge rounded-circle bg-info text-black font-monospace"
+              id="cartNavCount" style="font-size:0.65rem;">0</span></a>
+          <button class="btn btn-outline-info btn-sm px-3" id="loginBtn">LOGIN</button>
+          <a href="community.html" class="btn btn-neon-cyan btn-sm px-3">JOIN HUB</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+   <!-- ==================== PAGE HEADER ==================== -->
+  <header class="page-header py-5 text-center">
+    <div class="container py-3 position-relative" style="z-index: 2;">
+      <h1 class="display-4 text-white">DIGITAL STORE</h1>
+      <p class="text-info mb-0" style="letter-spacing: 3px;">UPGRADE YOUR DIGITAL LOADOUT</p>
+    </div>
+  </header>
+
+  <main class="py-5">
+    <div class="container">
+
+    <!-- Catalog Grid -->
+      <div class="row g-4" id="storeCatalog">
+        
+        <!-- Product 1: Starfall Vanguard -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="game">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded">
+              <img src="./images/021.jpg" alt="Starfall Vanguard">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">Full Game</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">Starfall Vanguard</h3>
+                <p class="text-white-50 small">Standard Digital Edition containing the full orbital fleet strategy experience.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-info font-monospace font-weight-bold">$39.99</span>
+                <button class="btn btn-neon-cyan btn-sm">ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2: Neon Drift 2099 -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="game">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded">
+              <img src="./images/001.jpg" alt="Neon Drift 2099">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">Full Game</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">Neon Drift 2099</h3>
+                <p class="text-white-50 small">Take command of anti-gravity hypercars on high-speed cyberpunk tracks.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-info font-monospace font-weight-bold">$29.99</span>
+                <button class="btn btn-neon-cyan btn-sm" >ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3: Chronicles of Eldoria -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="game">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded">
+              <img src="./images/002.jpg" alt="Chronicles of Eldoria">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">Full Game</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">Chronicles of Eldoria</h3>
+                <p class="text-white-50 small">Standard game license. Connect to the massive MMORPG fantasy realm.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-success font-monospace font-weight-bold">FREE</span>
+                <button class="btn btn-neon-cyan btn-sm" >ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4: Starfall Vanguard Void DLC -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="dlc">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded">
+              <img src="./images/003.jpg" alt="Starfall Vanguard Void DLC">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">Expansion</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">Vanguard: Void Expansion</h3>
+                <p class="text-white-50 small">Unlock 4 new solar systems, Void class battleships, and custom weapon patterns.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-info font-monospace font-weight-bold">$14.99</span>
+                <button class="btn btn-neon-cyan btn-sm" >ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 5: Neon Drift 2099 Hyper DLC -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="dlc">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded">
+              <img src="./images/004.png" alt="Neon Drift Hyper DLC">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">Expansion</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">Drift 2099: Hyper DLC</h3>
+                <p class="text-white-50 small">Unlocks 12 tracks, 3 customizable hypercar frames, and advanced nitro setups.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-info font-monospace font-weight-bold">$9.99</span>
+                <button class="btn btn-neon-cyan btn-sm">ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 6: Eldoria Runic Credits -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="currency">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded">
+              <img src="./images/005.jpg" alt="Eldoria runic credits pack">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">In-Game Credits</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">10,000 Eldoria Runes</h3>
+                <p class="text-white-50 small">In-game currency pack for chronicles of Eldoria. Purchase armor skins and runes.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-info font-monospace font-weight-bold">$19.99</span>
+                <button class="btn btn-neon-cyan btn-sm" >ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 7: Creator Hoodie -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="merch">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded bg-dark d-flex align-items-center justify-content-center">
+               <img src="./images/006.jpg" alt="Vortex Cyber Hoodie product image">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">Merchandise</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">Vortex Cyber Hoodie</h3>
+                <p class="text-white-50 small">Heavyweight premium cotton hoodie with neon embroidered Vortex logo. Standard fit.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-info font-monospace font-weight-bold">$49.99</span>
+                <button class="btn btn-neon-cyan btn-sm" >ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 8: Brand Cap -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="merch">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded bg-dark d-flex align-items-center justify-content-center">
+               <img src="./images/007.jpg" alt="Vortex Esports Snapback cap image">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">Merchandise</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">Vortex Esports Snapback</h3>
+                <p class="text-white-50 small">Stealth black visual snapback cap featuring glow-in-the-dark logo printing.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-info font-monospace font-weight-bold">$24.99</span>
+                <button class="btn btn-neon-cyan btn-sm" >ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 9: Gaming Mouse -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="merch">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded bg-dark d-flex align-items-center justify-content-center">
+               <img src="./images/008.jpg" alt="Vortex Pro gaming mouse product image">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">Merchandise</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">Vortex Pro Mouse</h3>
+                <p class="text-white-50 small">26,000 DPI optical sensor, ultra-lightweight 58g shell, and wireless latency logs sync.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-info font-monospace font-weight-bold">$69.99</span>
+                <button class="btn btn-neon-cyan btn-sm" >ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 10: Eldoria Expansion -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="dlc">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded">
+               <img src="./images/009.png" alt="Eldoria Runic Expansion DLC cover art">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">Expansion</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">Eldoria: Runic Expansion</h3>
+                <p class="text-white-50 small">Unlock the Frost wastes, 2 new character classes (Necromancer/Druid), and raid dungeons.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-info font-monospace font-weight-bold">$19.99</span>
+                <button class="btn btn-neon-cyan btn-sm" >ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 11: Esports Tokens -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="currency">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded bg-dark d-flex align-items-center justify-content-center">
+              <img src="./images/010.jpg" alt="Esports Tokens credit bundle image">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">Currency</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">50,000 Esports Tokens</h3>
+                <p class="text-white-50 small">Special tournament tokens. Purchase customization items and support creator guilds.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-info font-monospace font-weight-bold">$79.99</span>
+                <button class="btn btn-neon-cyan btn-sm" >ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 12: Frostwolf Assault Pack -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="dlc">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded">
+              <img src="./images/011.jpg" alt="Frostwolf assault expansion artwork">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">Skin Pack</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">Frostwolf Assault Pack</h3>
+                <p class="text-white-50 small">Includes frostbound combat skins, spectral wolf mount effects, and icy weapon trails.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-info font-monospace font-weight-bold">$12.49</span>
+                <button class="btn btn-neon-cyan btn-sm">ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 13: Rune Assassin Set -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="dlc">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded">
+              <img src="./images/012.jpg" alt="Arcane assassin rune artwork">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">Skin Pack</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">Rune Assassin Set</h3>
+                <p class="text-white-50 small">Unlock 4 stealth assassin skins with glowing rune effects and silent dagger trails.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-info font-monospace font-weight-bold">$13.49</span>
+                <button class="btn btn-neon-cyan btn-sm">ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 14: Technomancer Command Pack -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="dlc">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded">
+              <img src="./images/013.jpg" alt="Technomancer command artwork">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">Hero Bundle</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">Technomancer Command Pack</h3>
+                <p class="text-white-50 small">Get elite hero outfits, energy glyphs, and a companion drone for the battlefield.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-info font-monospace font-weight-bold">$14.99</span>
+                <button class="btn btn-neon-cyan btn-sm">ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 15: Skyline Runner Loadout -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="dlc">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded">
+              <img src="./images/014.jpg" alt="Neon skyline runner artwork">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">Outfit Bundle</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">Skyline Runner Loadout</h3>
+                <p class="text-white-50 small">A neon streetwear set with hoverboard gear, tracer gloves, and urban combat accessories.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-info font-monospace font-weight-bold">$11.99</span>
+                <button class="btn btn-neon-cyan btn-sm">ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 16: Star Circuit Racing DLC -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="dlc">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded">
+              <img src="./images/015.jpg" alt="Star circuit racing chase artwork">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">Track DLC</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">Star Circuit Racing DLC</h3>
+                <p class="text-white-50 small">Unlock 3 neon tracks, 2 championship hypercars, and police pursuit challenge modes.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-info font-monospace font-weight-bold">$9.99</span>
+                <button class="btn btn-neon-cyan btn-sm">ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 17: Titan Overdrive Armor -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="dlc">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded">
+              <img src="./images/016.jpg" alt="Titan overdrive armor artwork">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">Armor Set</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">Titan Overdrive Armor</h3>
+                <p class="text-white-50 small">A heavy assault armor suite with energy shields, mech plating, and combat shaders.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-info font-monospace font-weight-bold">$14.99</span>
+                <button class="btn btn-neon-cyan btn-sm">ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 18: Saberfall Champion Pack -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="dlc">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded">
+              <img src="./images/017.jpg" alt="Saberfall champion artwork">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">Champion Pack</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">Saberfall Champion Pack</h3>
+                <p class="text-white-50 small">Includes elite saber cosmetics, champion emotes, and victory finishers.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-info font-monospace font-weight-bold">$13.99</span>
+                <button class="btn btn-neon-cyan btn-sm">ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 19: Omega Strike Squadron -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="dlc">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded">
+              <img src="./images/018.jpg" alt="Omega strike squadron artwork">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">Squad Bundle</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">Omega Strike Squadron</h3>
+                <p class="text-white-50 small">Unlock squad skins, drone companions, and tactical strike visual effects.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-info font-monospace font-weight-bold">$15.49</span>
+                <button class="btn btn-neon-cyan btn-sm">ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 20: Battleborn Warband Pack -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="dlc">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded">
+              <img src="./images/019.jpg" alt="Battleborn warband artwork">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">Warrior Pack</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">Battleborn Warband Pack</h3>
+                <p class="text-white-50 small">Includes 4 legendary warrior skins, unique war banners, and power-up shaders.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-info font-monospace font-weight-bold">$16.49</span>
+                <button class="btn btn-neon-cyan btn-sm">ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 21: Nightwatch Prison Break -->
+        <div class="col-lg-4 col-md-6 product-card" data-category="dlc">
+          <div class="card card-glass p-3">
+            <div class="card-img-container rounded">
+              <img src="./images/020.jpg" alt="Nightwatch prison break artwork">
+              <span class="badge badge-cyan position-absolute top-0 end-0 m-3">Mission Pack</span>
+            </div>
+            <div class="card-body px-0 pt-3 pb-0 d-flex flex-column justify-content-between h-50">
+              <div>
+                <h3 class="h5 text-white">Nightwatch Prison Break</h3>
+                <p class="text-white-50 small">A covert ops bundle with stealth skins, rain-camouflage, and extraction mission badges.</p>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+                <span class="fs-5 text-info font-monospace font-weight-bold">$10.99</span>
+                <button class="btn btn-neon-cyan btn-sm">ADD TO CART</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+
+
+  <!-- ==================== FEATURED BUNDLE SECTION ==================== -->
+  <section class="py-5 bg-dark position-relative overflow-hidden reveal">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="text-white">HOT DEAL OF THE WEEK</h2>
+        <p class="text-info mb-0">LIMITED TIME REMAINING · CALIBRATING DISCOUNT LEDGER</p>
+        <div class="mx-auto mt-2" style="height: 2px; width: 60px; background: var(--neon-cyan);"></div>
+      </div>
+      
+      <div class="featured-bundle-card p-4 p-md-5">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <div class="position-relative rounded overflow-hidden" style="height: 350px;">
+              <img src="./images/bundle.avif" alt="Vortex Vanguard Ultimate Bundle" class="w-100 h-100 object-fit-cover">
+              <span class="badge-discount position-absolute top-0 start-0 m-4">-40% OFF</span>
+              <div class="position-absolute bottom-0 w-100 p-3 bg-dark bg-opacity-75 d-flex justify-content-between align-items-center" style="backdrop-filter: blur(5px); border-top: 1px solid rgba(255,255,255,0.1);">
+                <span class="text-white-50 small"><i class="fa-solid fa-gamepad me-2 text-info"></i>Ultimate Edition</span>
+                <span class="text-neon-cyan small"><i class="fa-solid fa-bolt me-1"></i> Instant Unlock</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="badge bg-dark border border-info text-info font-monospace py-2 px-3"><i class="fa-solid fa-cubes me-1"></i> BUNDLE CONTAINS 3 ITEMS</span>
+            </div>
+            <h3 class="display-6 text-white mb-3" style="font-weight: 900;">VANGUARD ULTIMATE BUNDLE</h3>
+            <p class="text-white-50 mb-4" style="font-size: 1.1rem; line-height: 1.7;">
+              Gear up with the ultimate digital loadout! This exclusive drop includes:
+              <br><strong class="text-white"><i class="fa-solid fa-circle-check text-info me-2"></i>Starfall Vanguard Full Game</strong> (Standard License)
+              <br><strong class="text-white"><i class="fa-solid fa-circle-check text-info me-2"></i>Void Expansion DLC</strong> (Solar systems, capital ships)
+              <br><strong class="text-white"><i class="fa-solid fa-circle-check text-info me-2"></i>50,000 Esports Tokens</strong> (Skins, custom patterns)
+            </p>
+            
+            <div class="row align-items-center g-3 mt-4 pt-4 border-top" style="border-color: rgba(255,255,255,0.1) !important;">
+              <div class="col-sm-6">
+                <div class="d-flex align-items-baseline gap-3">
+                  <span class="fs-2 text-info font-monospace font-weight-bold" style="text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);">$59.99</span>
+                  <span class="text-white-50 text-decoration-line-through font-monospace">$99.99</span>
+                </div>
+                <span class="text-success small"><i class="fa-solid fa-tag me-1"></i> You save $40.00 instantly</span>
+              </div>
+              <div class="col-sm-6 text-sm-end">
+                <button class="btn btn-neon-cyan w-100 py-3" onclick="addToCart('p13', 'Vanguard Ultimate Bundle', 59.99, 'assets/images/hero_banner.png')">
+                  <i class="fa-solid fa-cart-arrow-down me-2"></i>CLAIM BUNDLE
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ==================== BENEFITS SECTION ==================== -->
+  <section class="py-5 bg-dark position-relative reveal">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-3 col-sm-6">
+          <div class="benefit-card">
+            <div class="benefit-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
+            <h4 class="h5 text-white mb-2">INSTANT DISPATCH</h4>
+            <p class="text-white-50 small mb-0">Activation codes licenses are instantly processed and dispatche and digital licenses are instantly processed and dispatched via email coordinates.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="benefit-card">
+            <div class="benefit-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h4 class="h5 text-white mb-2">SECURED CRYPTO-PAY</h4>
+            <p class="text-white-50 small mb-0">All transactions are processed through an SSL-encrypted gateway, guarding your billing integrity.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="benefit-card">
+            <div class="benefit-icon"><i class="fa-solid fa-headset"></i></div>
+            <h4 class="h5 text-white mb-2">24/7 SUPPORT CREW</h4>
+            <p class="text-white-50 small mb-0">Our support dispatch is always active to resolve key issues, network questions, or download bugs.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="benefit-card">
+            <div class="benefit-icon"><i class="fa-solid fa-rotate-left"></i></div>
+            <h4 class="h5 text-white mb-2">REFUND PROTOCOL</h4>
+            <p class="text-white-50 small mb-0">Not calibrated to your rig? Enjoy always active to resolve key issues,  a 14-day refund guarantee for unredeemed game license keys.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== REDEMPTION STEPS ==================== -->
+  <section class="py-5 bg-dark position-relative reveal">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="text-white">HOW DIGITAL REDEMPTION WORKS</h2>
+        <p class="text-info mb-0">FOUR SIMPLE STEPS TO JOIN THE FIELD OF COMBAT</p>
+        <div class="mx-auto mt-2" style="height: 2px; width: 60px; background: var(--neon-cyan);"></div>
+      </div>
+      
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6">
+          <div class="step-node">
+            <span class="step-number">1</span>
+            <h4 class="h5 text-white mb-3 mt-2"><i class="fa-solid fa-basket-shopping text-info me-2"></i>Purchase Gear</h4>
+            <p class="text-white-50 small mb-0">Add games, expansions, credits, or merch to your cart and check out securely.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="step-node">
+            <span class="step-number">2</span>
+            <h4 class="h5 text-white mb-3 mt-2"><i class="fa-solid fa-envelope-open-text text-info me-2"></i>Receive Email</h4>
+            <p class="text-white-50 small mb-0">An automated dispatch transmits your unique game activation keys directly to your inbox.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="step-node">
+            <span class="step-number">3</span>
+            <h4 class="h5 text-white mb-3 mt-2"><i class="fa-solid fa-key text-info me-2"></i>Activate Key</h4>
+            <p class="text-white-50 small mb-0">Input the generated key on the Vortex Launcher or designated game platforms to link the license.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="step-node">
+            <span class="step-number">4</span>
+            <h4 class="h5 text-white mb-3 mt-2"><i class="fa-solid fa-circle-play text-info me-2"></i>Enter the Game</h4>
+            <p class="text-white-50 small mb-0">Initialize download, load your configurations, and step into the tactical digital battlefield.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIP BANNER ==================== -->
+  <section class="py-5 bg-dark position-relative reveal">
+    <div class="container">
+      <div class="vip-banner p-4 p-md-5">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-8">
+            <span class="badge bg-dark border border-pink text-neon-pink mb-3 font-monospace py-2 px-3" style="border-color: var(--neon-pink) !important;"><i class="fa-solid fa-crown me-2"></i>VORTEX VIP CLUB</span>
+            <h3 class="display-6 text-white mb-3">UPGRADE TO THE <span class="text-gradient-vip">PREMIUM PASS</span></h3>
+            <p class="text-white-50 mb-0" style="max-width: 650px;">
+              Join our VIP loyalty ledger to unlock exclusive multipliers: 10% store-wide discount, early access to beta code releases, custom discord coordinates, and a monthly drop of 5,000 Eldoria Runes.
+            </p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <button class="btn btn-neon-cyan py-3 px-5" >
+              <i class="fa-solid fa-arrow-right-to-bracket me-2"></i>JOIN THE UNION
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ==================== TESTIMONIALS ==================== -->
+  <section class="py-5 bg-dark position-relative reveal">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="text-white">GAMER DEBRIEFINGS</h2>
+        <p class="text-info mb-0">VERIFIED LOGS FROM THE DIGITAL COMMUNITY</p>
+        <div class="mx-auto mt-2" style="height: 2px; width: 60px; background: var(--neon-cyan);"></div>
+      </div>
+      
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="review-card d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=100&auto=format&fit=crop&q=80" alt="Avatar" class="review-avatar">
+                <div>
+                  <h4 class="h6 text-white mb-0">Zephyr_Prime</h4>
+                  <span class="text-info font-monospace small"><i class="fa-solid fa-gamepad me-1"></i> Starfall Tactician</span>
+                </div>
+              </div>
+              <div class="text-warning mb-3" style="font-size: 0.9rem;">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-white-50 small mb-0">
+                "The Vanguard Ultimate Bundle was a steal. Got my codes emailed immediately and activated them on my client without a hitch. The Void Expansion is incredible!"
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center" style="border-color: rgba(255,255,255,0.05) !important;">
+              <span class="text-success small"><i class="fa-solid fa-circle-check me-1"></i> Verified Purchase</span>
+              <span class="text-white-50 small font-monospace">June 12, 2026</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-4 col-md-6">
+          <div class="review-card d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80" alt="Avatar" class="review-avatar">
+                <div>
+                  <h4 class="h6 text-white mb-0">CyberNova</h4>
+                  <span class="text-info font-monospace small"><i class="fa-solid fa-gamepad me-1"></i> Neon Drift Racer</span>
+                </div>
+              </div>
+              <div class="text-warning mb-3" style="font-size: 0.9rem;">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star-half-stroke"></i>
+              </div>
+              <p class="text-white-50 small mb-0">
+                "Got the Vortex Esports Snapback. The stitching is top tier and actually glows in the dark. Shipping to EU took just 4 days. Highly recommend the merch section!"
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center" style="border-color: rgba(255,255,255,0.05) !important;">
+              <span class="text-success small"><i class="fa-solid fa-circle-check me-1"></i> Verified Purchase</span>
+              <span class="text-white-50 small font-monospace">June 10, 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mx-auto">
+          <div class="review-card d-flex flex-column justify-content-between">
+            <div>
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80" alt="Avatar" class="review-avatar">
+                <div>
+                  <h4 class="h6 text-white mb-0">Vortex_Paladin</h4>
+                  <span class="text-info font-monospace small"><i class="fa-solid fa-gamepad me-1"></i> Eldoria Guild Leader</span>
+                </div>
+              </div>
+              <div class="text-warning mb-3" style="font-size: 0.9rem;">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-white-50 small mb-0">
+                "Bought the 10,000 Eldoria Runes pack to gear up my faction before the upcoming tournaments. Code delivered instantly. Extremely fast and professional checkout!"
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center" style="border-color: rgba(255,255,255,0.05) !important;">
+              <span class="text-success small"><i class="fa-solid fa-circle-check me-1"></i> Verified Purchase</span>
+              <span class="text-white-50 small font-monospace">June 08, 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- ==================== FAQ ACCORDION ==================== -->
+  <section class="py-5 bg-dark position-relative reveal">
+    <div class="container" style="max-width: 900px;">
+      <div class="text-center mb-5">
+        <h2 class="text-white">STORE QUESTIONS</h2>
+        <p class="text-info mb-0">FREQUENTLY ASKED QUERIES & BILLING CALIBRATION</p>
+        <div class="mx-auto mt-2" style="height: 2px; width: 60px; background: var(--neon-cyan);"></div>
+      </div>
+      
+      <div class="accordion accordion-glass" id="storeFaqAccordion">
+        
+        <div class="accordion-item border-0">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">
+              <i class="fa-solid fa-circle-question me-3 text-info"></i>HOW DO I REDEEM MY DIGITAL GAME LICENSES?
+            </button>
+          </h3>
+          <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#storeFaqAccordion">
+            <div class="accordion-body">
+              Once you complete checkout, your unique activation key is compiled and sent to your registered email address. Copy this key, open your Vortex Launcher or Steam/Epic client depending on the product, select "Activate a Product", and enter the key. The game will instantly download to your library.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item border-0">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+              <i class="fa-solid fa-circle-question me-3 text-info"></i>WHAT IS YOUR STORE REFUND POLICY?
+            </button>
+          </h3>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#storeFaqAccordion">
+            <div class="accordion-body">
+              We offer a full 14-day refund policy for all digital keys, provided the key has not been redeemed on our launcher or linked client. Once a key has been activated and linked to an account, we are unable to process a refund due to licensing constraints. Merchandise can be returned within 30 days if unused.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item border-0">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+              <i class="fa-solid fa-circle-question me-3 text-info"></i>CAN I SEND A DIGITAL GAME OR BUNDLE AS A GIFT?
+            </button>
+          </h3>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#storeFaqAccordion">
+            <div class="accordion-body">
+              Absolutely. During the secure payment gateway, check the "Purchase as a Gift" option. You will be prompted to enter the recipient's gamer tag or email coordinates, and we will transmit the license keys to them directly with a custom neon gift card.
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item border-0">
+          <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+              <i class="fa-solid fa-circle-question me-3 text-info"></i>WHICH PAYMENT CHANNELS DO YOU ACCEPT?
+            </button>
+          </h3>
+          <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#storeFaqAccordion">
+            <div class="accordion-body">
+              Our secure banking gateway integrates major credit cards (Visa, MasterCard, American Express), digital wallets (PayPal, Apple Pay), and secure gaming credits (Vortex Guild Coins). All transfers are validated via 256-bit encryption.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-5 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Logo Column -->
+        <div class="col-lg-4">
+          <a class="navbar-brand d-flex align-items-center mb-3" href="index.html" style="font-size: 1.8rem;">
+            <i class="fa-solid fa-crosshairs me-2 text-info"></i>VORTEX
+          </a>
+          <p class="text-white-50 mb-4">The ultimate nexus for high-end gaming projects, tournaments, and a massive
+            community hub.</p>
+          <div class="d-flex gap-3">
+            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"
+              style="width: 40px; height: 40px; line-height: 28px;"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"
+              style="width: 40px; height: 40px; line-height: 28px;"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"
+              style="width: 40px; height: 40px; line-height: 28px;"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"
+              style="width: 40px; height: 40px; line-height: 28px;"><i class="fa-brands fa-twitch"></i></a>
+          </div>
+        </div>
+
+        <!-- Sitemap -->
+        <div class="col-md-4 col-lg-2 offset-lg-1">
+          <h4 class="h5 text-white mb-3">SITEMAP</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="games.html" class="footer-link">Games Catalog</a></li>
+            <li><a href="tournaments.html" class="footer-link">Tournaments</a></li>
+            <li><a href="store.html" class="footer-link">Digital Store</a></li>
+            <li><a href="community.html" class="footer-link">Community Hub</a></li>
+            <li><a href="about.html" class="footer-link">About Us</a></li>
+
+          </ul>
+        </div>
+
+        <!-- Games -->
+        <div class="col-md-4 col-lg-2">
+          <h4 class="h5 text-white mb-3">OUR GAMES</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="games.html" class="footer-link">Starfall Vanguard</a></li>
+            <li><a href="games.html" class="footer-link">Neon Drift 2099</a></li>
+            <li><a href="games.html" class="footer-link">Chronicles of Eldoria</a></li>
+            <li><a href="games.html" class="footer-link">Cyber Arena</a></li>
+            <li><a href="games.html" class="footer-link">Void Tactics</a></li>
+            <li><a href="games.html" class="footer-link">Shadow Protocol</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="col-md-4 col-lg-3">
+          <h4 class="h5 text-white mb-3">CONTACT</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2 text-white-50">
+            <li><i class="fa-solid fa-location-dot text-info me-2"></i> 742 Cyber Plaza, Neon City</li>
+            <li><i class="fa-solid fa-phone text-info me-2"></i> +1 (555) 234-5678</li>
+            <li><i class="fa-solid fa-envelope text-info me-2"></i> support@vortexgaming.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="my-4" style="border-color: rgb(85, 136, 255)">
+
+      <div class="row">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="text-white-50 mb-0">&copy; 2026 Vortex Gaming Hub. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
+          <a href="#" class="footer-link me-3 small">Terms of Service</a>
+          <a href="#" class="footer-link small">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-g6Q2xJWx4JTf6Gp2XnR5pklXNFS7B3ox3okRrJzKInuW5pVxHOg4kAKJCVsFz7wP" crossorigin="anonymous">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
