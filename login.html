@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VORTEX GAMING</title>
+  <!-- Fallback for older browsers: request root favicon.ico if present -->
+  <link rel="shortcut icon" href="./images/download.jpg" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&display=swap"
+    rel="stylesheet">
+    
+
+  <style>
+     :root {
+      --neon-cyan: #00f0ff;
+      --neon-purple: #8250df;
+      --neon-pink: #ff007f;
+      --neon-green: #39ff14;
+      --neon-gold: #ffd700;
+      --dark-bg: #07080d;
+      --card-bg: rgba(20, 22, 33, 0.6);
+      --border-color: rgba(130, 80, 223, 0.2);
+      --text-gray: #a0aec0;
+    }
+
+    body {
+      background-color: var(--dark-bg);
+      color: #e2e8f0;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 500;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 2px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    a,
+    button,
+    .card-glass {
+      transition: all 0.3s ease-in-out;
+    }
+
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--dark-bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--neon-purple);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--neon-cyan);
+    }
+
+
+
+    .navbar-glass {
+      background: rgba(7, 8, 13, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #fff !important;
+      text-shadow: 0 0 10px var(--neon-purple);
+    }
+
+    .navbar-brand img.navbar-logo {
+      max-height: 50px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-link {
+      color: #e2e8f0 !important;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 8px 12px !important;
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--neon-cyan) !important;
+      text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+    }
+
+
+    /* --- NEON BUTTONS --- */
+    .btn-neon-cyan {
+      background: transparent;
+      color: var(--neon-cyan);
+      border: 2px solid var(--neon-cyan);
+      text-shadow: 0 0 5px var(--neon-cyan);
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+      font-weight: 700;
+      padding: 5px 24px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    .btn-neon-cyan:hover {
+      background: var(--neon-cyan);
+      color: #000;
+      box-shadow: 0 0 25px var(--neon-cyan);
+      text-shadow: none;
+    }
+
+    .btn-neon-purple {
+      background: transparent;
+      color: var(--neon-purple);
+      border: 2px solid var(--neon-purple);
+      text-shadow: 0 0 5px var(--neon-purple);
+      box-shadow: 0 0 10px rgba(130, 80, 223, 0.2);
+      font-weight: 700;
+      padding: 10px 24px;
+      border-radius: 4px;
+      letter-spacing: 1px;
+    }
+
+    .btn-neon-purple:hover {
+      background: var(--neon-purple);
+      color: #fff;
+      box-shadow: 0 0 25px var(--neon-purple);
+      text-shadow: none;
+    }
+
+
+
+ /* --- GLASSMORPHIC COMPONENTS --- */
+
+    .card-glass {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .card-glass:hover {
+      transform: translateY(-8px);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 10px 30px rgba(0, 240, 255, 0.2);
+    }
+
+    .card-img-container {
+      position: relative;
+      overflow: hidden;
+      height: 220px;
+    }
+
+    .card-img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .card-glass:hover .card-img-container img {
+      transform: scale(1.1);
+    }
+
+    .badge-cyan {
+      background: rgba(0, 240, 255, 0.15);
+      color: var(--neon-cyan);
+      border: 1px solid var(--neon-cyan);
+      text-shadow: 0 0 3px var(--neon-cyan);
+      padding: 5px 12px;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+
+
+  /* ====== INTERACTIVE GLOW EFFECTS ====== */
+    .card-glass:hover {
+      transform: translateY(-8px) rotateX(1deg) rotateY(1deg);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 15px 30px rgba(0, 240, 255, 0.25);
+    }
+
+    .nav-link.active {
+      border-bottom: 2px solid var(--neon-cyan);
+      box-shadow: 0 4px 10px rgba(0, 240, 255, 0.1);
+    }
+
+    .pulse-cyan {
+      animation: pulseCyan 2s infinite;
+    }
+
+    @keyframes pulseCyan {
+
+      0%,
+      100% {
+        box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+      }
+
+      50% {
+        box-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
+      }
+    }
+
+
+
+
+ /* --- FOOTER --- */
+    footer {
+      background: #040508;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-link {
+      color: var(--text-gray);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--neon-cyan);
+    }
+
+
+      /* Subpage header banner */
+    .page-header {
+      background: linear-gradient(rgba(7, 8, 13, 0.8), rgba(7, 8, 13, 0.95)), url(./images/006.jpg) no-repeat center center;
+      background-size: cover;
+      padding: 100px 0 50px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    
+    /* Social Authenticate Buttons */
+    .btn-social {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      font-size: 1.2rem;
+      padding: 10px 15px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-social:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--neon-cyan);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+    }
+    .btn-social.discord:hover {
+      color: #5865F2;
+      border-color: #5865F2;
+      box-shadow: 0 0 15px rgba(88, 101, 242, 0.2);
+    }
+    .btn-social.twitch:hover {
+      color: #9146FF;
+      border-color: #9146FF;
+      box-shadow: 0 0 15px rgba(145, 70, 255, 0.2);
+    }
+    .btn-social.steam:hover {
+      color: #90c2ff;
+      border-color: #03629a;
+      box-shadow: 0 0 15px rgba(102, 192, 244, 0.2);
+    }
+
+    /* Pulse Status Indicator */
+    .pulse-indicator {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #39ff14;
+      box-shadow: 0 0 8px #39ff14;
+      animation: pulseGreen 1.5s infinite;
+      vertical-align: middle;
+    }
+    @keyframes pulseGreen {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.6; }
+    }
+
+    /* Password Input Wrapper */
+    .password-wrapper {
+      position: relative;
+    }
+    .password-toggle {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: var(--text-gray);
+      opacity: 0.8;
+      transition: color 0.2s;
+    }
+    .password-toggle:hover {
+      color: var(--neon-cyan);
+    }
+
+    /* ====== CUSTOM FORM CONTROLS ====== */
+    .form-control-glass {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      padding: 12px;
+      border-radius: 8px;
+    }
+    .form-control-glass:focus {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+      color: #fff;
+      outline: none;
+    }
+    .form-control-glass::placeholder {
+      color: var(--text-gray);
+      opacity: 0.6;
+    }
+
+    /* ====== GLASSMORPHIC COMPONENTS ====== */
+    .card-glass {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+</style>
+
+
+</head>
+
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-glass sticky-top py-2">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <img src="images/1.png" alt="Vortex Gaming logo" class="navbar-logo">
+      </a>
+
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link " href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="games.html">Games</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="tournaments.html">Tournaments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="store.html">Store</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="community.html">Community</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="blog.html">Blog &amp; career </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="contact.html">Contact</a>
+          </li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <a href="contact.html" class="nav-link px-2" title="Message Support"><i
+              class="fa-solid fa-envelope fs-5"></i></a>
+          <a href="store.html" class="nav-link px-2 position-relative" title="Store Cart"><i
+              class="fa-solid fa-cart-shopping fs-5"></i><span
+              class="position-absolute top-2 start-75 translate-middle badge rounded-circle bg-info text-black font-monospace"
+              id="cartNavCount" style="font-size:0.65rem;">0</span></a>
+           <a href="./login.html"><button class="btn btn-outline-info btn-sm px-3" id="loginBtn">LOGIN</button></a>
+          <a href="./joinhub.html" class="btn btn-neon-cyan btn-sm px-3">JOIN HUB</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ==================== PAGE HEADER ==================== -->
+  <header class="page-header py-5 text-center">
+    <div class="container py-3">
+      <h1 class="display-4 text-white">VORTEX GATEWAY</h1>
+      <p class="text-info mb-0" style="letter-spacing: 3px;">AUTHENTICATE YOUR COORDINATES</p>
+    </div>
+  </header>
+  
+<!-- ==================== MAIN LOGIN CONTENT ==================== -->
+  <main class="py-5">
+    <div class="container">
+      <div class="row g-5 align-items-stretch">
+        
+        <!-- Left Side: Platform Status & Promotional Info -->
+        <div class="col-lg-6 d-flex flex-column justify-content-between">
+          <div class="card-glass p-4 h-100 d-flex flex-column justify-content-between" style="background: rgba(20, 22, 33, 0.4); border-color: rgba(0, 240, 255, 0.15);">
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <span class="text-info font-monospace small"><i class="fa-solid fa-server me-1"></i> GATEWAY NODE: VX-99</span>
+                <span class="small"><span class="pulse-indicator me-1"></span> PLATFORM ONLINE</span>
+              </div>
+              <h2 class="h1 text-white mb-3" style="text-shadow: 0 0 15px rgba(0, 240, 255, 0.4);">ENTER THE MATRIX</h2>
+              <p class="text-white-50 mb-4" style="line-height: 1.7;">
+                Access your personalized gaming dashboard. Manage your licenses, customize your profile parameters, monitor active brackets in the Vortex Pro League, and coordinate tactics directly with your registered guild command.
+              </p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="row g-3 my-4">
+              <div class="col-6 col-sm-4">
+                <div class="p-3 rounded bg-dark bg-opacity-50 border border-secondary border-opacity-10 text-center">
+                  <h3 class="h4 text-white font-monospace mb-1">1.8M+</h3>
+                  <span class="text-secondary small">Active Tags</span>
+                </div>
+              </div>
+              <div class="col-6 col-sm-4">
+                <div class="p-3 rounded bg-dark bg-opacity-50 border border-secondary border-opacity-10 text-center">
+                  <h3 class="h4 text-info font-monospace mb-1">14ms</h3>
+                  <span class="text-secondary small">Ping Latency</span>
+                </div>
+              </div>
+              <div class="col-12 col-sm-4">
+                <div class="p-3 rounded bg-dark bg-opacity-50 border border-secondary border-opacity-10 text-center">
+                  <h3 class="h4 text-white font-monospace mb-1">99.9%</h3>
+                  <span class="text-secondary small">Uptime Core</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-top pt-3" style="border-color: rgba(255, 255, 255, 0.05) !important;">
+              <div class="d-flex align-items-center gap-3 text-white-50 small">
+                <i class="fa-solid fa-shield-halved text-info fs-3" style="filter: drop-shadow(0 0 5px var(--neon-cyan));"></i>
+                <div>
+                  <strong class="text-white">SHIELD SECURITY ENGAGED</strong>
+                  <div class="text-secondary">Kernel check validation protocol active for tournament verification.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Login Form -->
+        <div class="col-lg-6">
+          <div class="card-glass p-5" style="border-color: var(--neon-purple); box-shadow: 0 0 30px rgba(130, 80, 223, 0.15);">
+            <div class="text-center mb-4">
+              <i class="fa-solid fa-lock text-info mb-3" style="font-size: 2.5rem; text-shadow: 0 0 10px var(--neon-cyan);"></i>
+              <h2 class="h3 text-white mb-1">SECURE LOG IN</h2>
+              <p class="text-muted small">TRANSMIT AUTHENTICATION VARIABLES</p>
+            </div>
+
+            <form onsubmit="submitLogin(event)">
+              <!-- Username/Email input -->
+              <div class="mb-3">
+                <label class="form-label text-white-50 small font-monospace">GAMER TAG / EMAIL</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-dark border-secondary border-opacity-20 text-white-50"><i class="fa-solid fa-user"></i></span>
+                  <input type="text" class="form-control form-control-glass" id="usernameInput" placeholder="Enter gamer tag or email" required>
+                </div>
+              </div>
+
+              <!-- Password input -->
+              <div class="mb-4">
+                <label class="form-label text-white-50 small font-monospace">SECURITY KEY / PASSWORD</label>
+                <div class="input-group password-wrapper">
+                  <span class="input-group-text bg-dark border-secondary border-opacity-20 text-white-50"><i class="fa-solid fa-key"></i></span>
+                  <input type="password" class="form-control form-control-glass pe-5" id="passwordInput" placeholder="Enter password key" required>
+                  <i class="fa-regular fa-eye password-toggle" id="togglePasswordBtn" onclick="togglePasswordVisibility()"></i>
+                </div>
+              </div>
+
+              <!-- Extra actions row -->
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="rememberMe">
+                  <label class="form-check-label text-white-50 small" for="rememberMe">Remember console</label>
+                </div>
+                <a href="#" class="text-info small text-decoration-none" onclick="alert('Coordinate reset signals dispatched. Check registered email folder.');">Forgot Security Key?</a>
+              </div>
+
+              <!-- Submit button -->
+              <button type="submit" class="btn btn-neon-cyan w-100 py-3 mb-4 font-monospace">AUTHENTICATE SQUAD MEMBER</button>
+            </form>
+
+            <!-- Social Authentication Section -->
+            <div class="text-center mb-4">
+              <div class="d-flex align-items-center justify-content-center gap-2 mb-3">
+                <hr class="flex-grow-1" style="border-color: rgba(255,255,255,0.1);">
+                <span class="text-white-50 small font-monospace">OR AUTHENTICATE WITH</span>
+                <hr class="flex-grow-1" style="border-color: rgba(255,255,255,0.1);">
+              </div>
+              <div class="row g-2">
+                <div class="col-4">
+                  <a href="#" class="btn btn-social discord w-100" onclick="alert('Connecting to Discord Gateway...');" title="Login with Discord">
+                    <i class="fa-brands fa-discord"></i>
+                  </a>
+                </div>
+                <div class="col-4">
+                  <a href="#" class="btn btn-social twitch w-100" onclick="alert('Connecting to Twitch Channel...');" title="Login with Twitch">
+                    <i class="fa-brands fa-twitch"></i>
+                  </a>
+                </div>
+                <div class="col-4">
+                  <a href="#" class="btn btn-social steam w-100" onclick="alert('Synchronizing Steam Account...');" title="Login with Steam">
+                    <i class="fa-brands fa-steam"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Join redirect link -->
+            <div class="text-center pt-3 border-top" style="border-color: rgba(255,255,255,0.05) !important;">
+              <span class="text-white-50 small">NEW SQUAD MEMBER? </span>
+              <a href="join-hub.html" class="text-info small text-decoration-none font-weight-bold">JOIN HUB NOW</a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+
+
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-5 mt-5">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Logo Column -->
+        <div class="col-lg-4">
+          <a class="navbar-brand d-flex align-items-center mb-3" href="index.html" style="font-size: 1.8rem;">
+            <i class="fa-solid fa-crosshairs me-2 text-info"></i>VORTEX
+          </a>
+          <p class="text-white-50 mb-4">The ultimate nexus for high-end gaming projects, tournaments, and a massive
+            community hub.</p>
+          <div class="d-flex gap-3">
+            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"
+              style="width: 40px; height: 40px; line-height: 28px;"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"
+              style="width: 40px; height: 40px; line-height: 28px;"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"
+              style="width: 40px; height: 40px; line-height: 28px;"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"
+              style="width: 40px; height: 40px; line-height: 28px;"><i class="fa-brands fa-twitch"></i></a>
+          </div>
+        </div>
+
+        <!-- Sitemap -->
+        <div class="col-md-4 col-lg-2 offset-lg-1">
+          <h4 class="h5 text-white mb-3">SITEMAP</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="games.html" class="footer-link">Games Catalog</a></li>
+            <li><a href="tournaments.html" class="footer-link">Tournaments</a></li>
+            <li><a href="store.html" class="footer-link">Digital Store</a></li>
+            <li><a href="community.html" class="footer-link">Community Hub</a></li>
+            <li><a href="about.html" class="footer-link">About Us</a></li>
+
+          </ul>
+        </div>
+
+        <!-- Games -->
+        <div class="col-md-4 col-lg-2">
+          <h4 class="h5 text-white mb-3">OUR GAMES</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="games.html" class="footer-link">Starfall Vanguard</a></li>
+            <li><a href="games.html" class="footer-link">Neon Drift 2099</a></li>
+            <li><a href="games.html" class="footer-link">Chronicles of Eldoria</a></li>
+            <li><a href="games.html" class="footer-link">Cyber Arena</a></li>
+            <li><a href="games.html" class="footer-link">Void Tactics</a></li>
+            <li><a href="games.html" class="footer-link">Shadow Protocol</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="col-md-4 col-lg-3">
+          <h4 class="h5 text-white mb-3">CONTACT</h4>
+          <ul class="list-unstyled d-flex flex-column gap-2 text-white-50">
+            <li><i class="fa-solid fa-location-dot text-info me-2"></i> 742 Cyber Plaza, Neon City</li>
+            <li><i class="fa-solid fa-phone text-info me-2"></i> +1 (555) 234-5678</li>
+            <li><i class="fa-solid fa-envelope text-info me-2"></i> support@vortexgaming.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="my-4" style="border-color: rgb(85, 136, 255)">
+
+      <div class="row">
+        <div class="col-md-6 text-center text-md-start">
+          <p class="text-white-50 mb-0">&copy; 2026 Vortex Gaming Hub. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-center text-md-end mt-2 mt-md-0">
+          <a href="#" class="footer-link me-3 small">Terms of Service</a>
+          <a href="#" class="footer-link small">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-g6Q2xJWx4JTf6Gp2XnR5pklXNFS7B3ox3okRrJzKInuW5pVxHOg4kAKJCVsFz7wP" crossorigin="anonymous">
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
