@@ -358,7 +358,159 @@
       color: var(--text-gray) !important;
     }
 
-   
+    /* --- HERO CAROUSEL STYLES --- */
+    .hero-carousel-item {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+      padding-bottom: 80px;
+      position: relative;
+    }
+
+    .carousel-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(rgba(7, 8, 13, 0.75), rgba(7, 8, 13, 0.95));
+      z-index: 1;
+    }
+
+    .hero-carousel-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Custom Indicators */
+    .carousel-indicators-custom {
+      bottom: 30px;
+      margin-bottom: 0;
+      z-index: 10;
+    }
+
+    .carousel-indicators-custom [data-bs-target] {
+      width: 40px;
+      height: 6px;
+      border-radius: 3px;
+      background-color: rgba(255, 255, 255, 0.2);
+      border: none;
+      transition: all 0.3s ease;
+      margin: 0 5px;
+    }
+
+    .carousel-indicators-custom [data-bs-target].active {
+      background-color: var(--neon-cyan);
+      box-shadow: 0 0 10px var(--neon-cyan);
+      width: 60px;
+    }
+
+    /* Floating Arrow Controls */
+    .carousel-control-custom {
+      width: 60px;
+      height: 60px;
+      background: rgba(20, 22, 33, 0.5);
+      border: 1px solid var(--border-color);
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+      z-index: 10;
+      opacity: 0;
+    }
+
+    #heroCarousel:hover .carousel-control-custom {
+      opacity: 0.8;
+    }
+
+    .carousel-control-custom:hover {
+      background: rgba(0, 240, 255, 0.15);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+      opacity: 1 !important;
+    }
+
+    .carousel-control-custom-prev {
+      left: 30px;
+    }
+
+    .carousel-control-custom-next {
+      right: 30px;
+    }
+
+    .carousel-control-icon-custom {
+      font-size: 1.5rem;
+      color: #fff;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      width: 100%;
+    }
+
+    .carousel-control-custom:hover .carousel-control-icon-custom {
+      color: var(--neon-cyan);
+      text-shadow: 0 0 5px var(--neon-cyan);
+    }
+
+    /* Animation on slide change */
+    .carousel-item .hero-tagline {
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: all 0.6s ease;
+    }
+
+    .carousel-item.active .hero-tagline {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .carousel-item .hero-title {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease 0.2s;
+    }
+
+    .carousel-item.active .hero-title {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .carousel-item .hero-description {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease 0.4s;
+    }
+
+    .carousel-item.active .hero-description {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .carousel-item .carousel-buttons {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease 0.6s;
+    }
+
+    .carousel-item.active .carousel-buttons {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .carousel-item .col-lg-5 {
+      opacity: 0;
+      transform: scale(0.9) rotateY(5deg);
+      transition: all 0.8s ease 0.3s;
+    }
+
+    .carousel-item.active .col-lg-5 {
+      opacity: 1;
+      transform: scale(1) rotateY(0);
+    }
   </style>
 
 </head>
@@ -436,59 +588,204 @@
 
 
 
-  <!-- ==================== HERO SECTION ==================== -->
+  <!-- ==================== HERO CAROUSEL ==================== -->
 
-  <header class="hero-section">
-    <div class="container">
-      <div class="row align-items-center">
-        <div class="col-lg-7">
-          <div class="hero-tagline mb-3 animate__animated animate__fadeInDown">
-            <i class="fa-solid fa-bolt me-2"></i> NEXT-GENERATION ENTERTAINMENT
-          </div>
+  <header id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="6000">
+    <!-- Indicators -->
+    <div class="carousel-indicators carousel-indicators-custom">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Welcome slide"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Starfall Vanguard slide"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Neon Drift 2099 slide"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3" aria-label="Chronicles of Eldoria slide"></button>
+    </div>
 
-          <h1 class="hero-title display-3 text-white">
-            ENTER THE <span class="text-info" style="text-shadow: 0 0 15px var(--neon-cyan);">VORTEX</span> REALM
-          </h1>
-
-          <p class="hero-description text-white-50">
-            Welcome to the ultimate digital matrix. Vortex Gaming Hub represents an elite esports network and direct
-            publisher, serving millions of active competitors across standard-setting sci-fi shooters, cyberpunk racing
-            circuits, and runic RPG universes.
-          </p>
-
-          <!-- CTA buttons -->
-          <div class="d-flex flex-wrap gap-3 mt-4">
-            <a href="games.html" class="btn btn-neon-cyan btn-lg px-4 py-3">
-              <i class="fa-solid fa-gamepad me-2"></i>LAUNCH CATALOG
-            </a>
-            <a href="tournaments.html" class="btn btn-neon-purple btn-lg px-4 py-3">
-              <i class="fa-solid fa-trophy me-2"></i>ENTER TOURNAMENT
-            </a>
-          </div>
-        </div>
-
-        <!-- Live stream teaser card -->
-        <div class="col-lg-5 mt-5 mt-lg-0">
-          <div class="card-glass p-4" style="border-color: var(--neon-pink);">
-            <div class="d-flex justify-content-between align-items-center mb-3">
-              <span class="badge bg-danger text-white px-3 py-2"><i class="fa-solid fa-circle-play me-2"></i>VORTEX
-                LIVE</span>
-              <span class="text-white-50"><i class="fa-solid fa-eye text-info me-1"></i> 14.5K Watching</span>
-            </div>
-            <div class="position-relative overflow-hidden rounded mb-3" style="height: 200px;">
-              <img src="images/cyber_racing.png" class="w-100 h-100" style="object-fit: cover;" alt="Live Stream">
-              <div class="position-absolute top-50 left-50 translate-middle">
-                <i class="fa-solid fa-circle-play text-white display-3"
-                  style="cursor: pointer; filter: drop-shadow(0 0 10px var(--neon-pink));"></i>
+    <!-- Carousel Inner -->
+    <div class="carousel-inner">
+      <!-- Slide 1: Welcome to the Vortex -->
+      <div class="carousel-item active">
+        <div class="hero-carousel-item" style="background: url('images/hero_banner.png') no-repeat center center;">
+          <div class="carousel-overlay"></div>
+          <div class="container hero-carousel-content">
+            <div class="row align-items-center">
+              <div class="col-lg-7">
+                <div class="hero-tagline mb-3">
+                  <i class="fa-solid fa-bolt me-2"></i> NEXT-GENERATION ENTERTAINMENT
+                </div>
+                <h1 class="hero-title display-3 text-white">
+                  ENTER THE <span class="text-info" style="text-shadow: 0 0 15px var(--neon-cyan);">VORTEX</span> REALM
+                </h1>
+                <p class="hero-description text-white-50">
+                  Welcome to the ultimate digital matrix. Vortex Gaming Hub represents an elite esports network and direct publisher, serving millions of active competitors across standard-setting sci-fi shooters, cyberpunk racing circuits, and runic RPG universes.
+                </p>
+                <div class="carousel-buttons d-flex flex-wrap gap-3 mt-4">
+                  <a href="games.html" class="btn btn-neon-cyan btn-lg px-4 py-3">
+                    <i class="fa-solid fa-gamepad me-2"></i>LAUNCH CATALOG
+                  </a>
+                  <a href="tournaments.html" class="btn btn-neon-purple btn-lg px-4 py-3">
+                    <i class="fa-solid fa-trophy me-2"></i>ENTER TOURNAMENT
+                  </a>
+                </div>
+              </div>
+              <div class="col-lg-5 mt-5 mt-lg-0">
+                <div class="card-glass p-4" style="border-color: var(--neon-pink);">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge bg-danger text-white px-3 py-2"><i class="fa-solid fa-circle-play me-2"></i>VORTEX LIVE</span>
+                    <span class="text-white-50"><i class="fa-solid fa-eye text-info me-1"></i> 14.5K Watching</span>
+                  </div>
+                  <div class="position-relative overflow-hidden rounded mb-3" style="height: 200px;">
+                    <img src="images/cyber_racing.png" class="w-100 h-100" style="object-fit: cover;" alt="Live Stream">
+                    <div class="position-absolute top-50 left-50 translate-middle">
+                      <i class="fa-solid fa-circle-play text-white display-3" style="cursor: pointer; filter: drop-shadow(0 0 10px var(--neon-pink));"></i>
+                    </div>
+                  </div>
+                  <h3 class="h5 text-white mb-1">PRO LEAGUE: CYBER SHIFT DRIFT</h3>
+                  <p class="text-muted small mb-0" style="color: var(--text-gray) !important;">Streamer <strong>DriftKing_99</strong> showcases custom vehicle upgrades live.</p>
+                </div>
               </div>
             </div>
-            <h3 class="h5 text-white mb-1">PRO LEAGUE: CYBER SHIFT DRIFT</h3>
-            <p class="text-muted small mb-0" style="color: var(--text-gray) !important;">Streamer
-              <strong>DriftKing_99</strong> is showcases custom vehicle chassis upgrades live on Server US-West-3.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: Starfall Vanguard -->
+      <div class="carousel-item">
+        <div class="hero-carousel-item" style="background: url('images/space_shooter.png') no-repeat center center;">
+          <div class="carousel-overlay"></div>
+          <div class="container hero-carousel-content">
+            <div class="row align-items-center">
+              <div class="col-lg-7">
+                <div class="hero-tagline mb-3 text-warning" style="text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);">
+                  <i class="fa-solid fa-rocket me-2"></i> SCI-FI PVP SHOOTER
+                </div>
+                <h1 class="hero-title display-3 text-white">
+                  STARFALL <span class="text-warning" style="text-shadow: 0 0 15px var(--neon-gold);">VANGUARD</span>
+                </h1>
+                <p class="hero-description text-white-50">
+                  Lead your stellar fleet through plasma-filled asteroid belts in high-octane 5v5 dogfights. Featuring zero-gravity physics, tactical shield formations, and deep customization.
+                </p>
+                <div class="carousel-buttons d-flex flex-wrap gap-3 mt-4">
+                  <a href="games.html" class="btn btn-neon-cyan btn-lg px-4 py-3">
+                    <i class="fa-solid fa-play me-2"></i>PLAY NOW
+                  </a>
+                  <a href="tournaments.html" class="btn btn-neon-purple btn-lg px-4 py-3">
+                    <i class="fa-solid fa-circle-info me-2"></i>VIEW STATS
+                  </a>
+                </div>
+              </div>
+              <div class="col-lg-5 mt-5 mt-lg-0">
+                <div class="card-glass p-4" style="border-color: var(--neon-gold);">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge badge-cyan px-3 py-2" style="border-color: var(--neon-gold); color: var(--neon-gold); text-shadow: 0 0 3px var(--neon-gold);"><i class="fa-solid fa-star me-2"></i>FEATURED GAME</span>
+                    <span class="text-white-50"><i class="fa-solid fa-star text-warning me-1"></i> 4.9 Rating</span>
+                  </div>
+                  <div class="position-relative overflow-hidden rounded mb-3" style="height: 200px;">
+                    <img src="images/space_shooter.png" class="w-100 h-100" style="object-fit: cover;" alt="Starfall Vanguard">
+                  </div>
+                  <h3 class="h5 text-white mb-1">NEBULA CONQUEST SEASON</h3>
+                  <p class="text-muted small mb-0" style="color: var(--text-gray) !important;">Complete weekly multiplayer operations to unlock legendary spaceships.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Neon Drift 2099 -->
+      <div class="carousel-item">
+        <div class="hero-carousel-item" style="background: url('images/cyber_racing.png') no-repeat center center;">
+          <div class="carousel-overlay"></div>
+          <div class="container hero-carousel-content">
+            <div class="row align-items-center">
+              <div class="col-lg-7">
+                <div class="hero-tagline mb-3 text-danger" style="text-shadow: 0 0 5px rgba(255, 0, 127, 0.5);">
+                  <i class="fa-solid fa-gauge-high me-2"></i> CYBERPUNK SPEEDWAY
+                </div>
+                <h1 class="hero-title display-3 text-white">
+                  NEON DRIFT <span class="text-danger" style="text-shadow: 0 0 15px var(--neon-pink);">2099</span>
+                </h1>
+                <p class="hero-description text-white-50">
+                  Command rocket-fueled anti-gravity hypercars along gravity-defying neon high-speed racing circuits. Build your legacy, modify engine parameters, and challenge the drift leaders.
+                </p>
+                <div class="carousel-buttons d-flex flex-wrap gap-3 mt-4">
+                  <a href="games.html" class="btn btn-neon-pink btn-lg px-4 py-3">
+                    <i class="fa-solid fa-play me-2"></i>PLAY NOW
+                  </a>
+                  <a href="tournaments.html" class="btn btn-neon-purple btn-lg px-4 py-3">
+                    <i class="fa-solid fa-trophy me-2"></i>LEADERBOARDS
+                  </a>
+                </div>
+              </div>
+              <div class="col-lg-5 mt-5 mt-lg-0">
+                <div class="card-glass p-4" style="border-color: var(--neon-pink);">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge badge-cyan px-3 py-2" style="border-color: var(--neon-pink); color: var(--neon-pink); text-shadow: 0 0 3px var(--neon-pink);"><i class="fa-solid fa-fire me-2"></i>DRIFT LEAGUE</span>
+                    <span class="text-white-50"><i class="fa-solid fa-star text-warning me-1"></i> 4.8 Rating</span>
+                  </div>
+                  <div class="position-relative overflow-hidden rounded mb-3" style="height: 200px;">
+                    <img src="images/cyber_racing.png" class="w-100 h-100" style="object-fit: cover;" alt="Neon Drift 2099">
+                  </div>
+                  <h3 class="h5 text-white mb-1">NEON DRIFT CHAMPIONSHIP</h3>
+                  <p class="text-muted small mb-0" style="color: var(--text-gray) !important;">Tune suspension overrides and boost parameters to master tight city turns.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: Chronicles of Eldoria -->
+      <div class="carousel-item">
+        <div class="hero-carousel-item" style="background: url('images/fantasy_rpg.png') no-repeat center center;">
+          <div class="carousel-overlay"></div>
+          <div class="container hero-carousel-content">
+            <div class="row align-items-center">
+              <div class="col-lg-7">
+                <div class="hero-tagline mb-3 text-success" style="text-shadow: 0 0 5px rgba(57, 255, 20, 0.5);">
+                  <i class="fa-solid fa-wand-magic-sparkles me-2"></i> MYTHIC FANTASY RPG
+                </div>
+                <h1 class="hero-title display-3 text-white">
+                  CHRONICLES OF <span class="text-success" style="text-shadow: 0 0 15px var(--neon-green);">ELDORIA</span>
+                </h1>
+                <p class="hero-description text-white-50">
+                  Forge your sword, cast legendary runic magic, and explore vast ruinous lands filled with deep secrets. Join persistent guild wars and battle legendary raid bosses in real-time combat.
+                </p>
+                <div class="carousel-buttons d-flex flex-wrap gap-3 mt-4">
+                  <a href="games.html" class="btn btn-neon-cyan btn-lg px-4 py-3">
+                    <i class="fa-solid fa-gamepad me-2"></i>ENTER ELDORIA
+                  </a>
+                  <a href="community.html" class="btn btn-neon-purple btn-lg px-4 py-3">
+                    <i class="fa-solid fa-users me-2"></i>JOIN GUILD
+                  </a>
+                </div>
+              </div>
+              <div class="col-lg-5 mt-5 mt-lg-0">
+                <div class="card-glass p-4" style="border-color: var(--neon-green);">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge badge-cyan px-3 py-2" style="border-color: var(--neon-green); color: var(--neon-green); text-shadow: 0 0 3px var(--neon-green);"><i class="fa-solid fa-shield-halved me-2"></i>GUILD WAR</span>
+                    <span class="text-white-50"><i class="fa-solid fa-star text-warning me-1"></i> 4.7 Rating</span>
+                  </div>
+                  <div class="position-relative overflow-hidden rounded mb-3" style="height: 200px;">
+                    <img src="images/fantasy_rpg.png" class="w-100 h-100" style="object-fit: cover;" alt="Chronicles of Eldoria">
+                  </div>
+                  <h3 class="h5 text-white mb-1">SHADOW DRAGON EVENT</h3>
+                  <p class="text-muted small mb-0" style="color: var(--text-gray) !important;">Defeat the ancient dragon in the Shadow Citadel for mythic class loot drops.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev carousel-control-custom carousel-control-custom-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-icon-custom" aria-hidden="true"><i class="fa-solid fa-chevron-left"></i></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next carousel-control-custom carousel-control-custom-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-icon-custom" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
+      <span class="visually-hidden">Next</span>
+    </button>
   </header>
 
 
@@ -1229,10 +1526,7 @@
 
 
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-g6Q2xJWx4JTf6Gp2XnR5pklXNFS7B3ox3okRrJzKInuW5pVxHOg4kAKJCVsFz7wP" crossorigin="anonymous">
-  </script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
